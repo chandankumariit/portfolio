@@ -35,10 +35,12 @@
     top: 0;
     z-index: 50;
     display: flex;
+    flex-wrap: wrap;
+    align-items: center;
     justify-content: center;
     gap: 10px;
-    padding: 12px 0;
-    background: rgba(229, 233, 240, 0.95);
+    padding: 10px 16px;
+    background: rgba(229, 233, 240, 0.96);
     backdrop-filter: blur(4px);
     border-bottom: 1px solid #D1D8E3;
   }
@@ -57,13 +59,21 @@
     background: #fff;
     color: var(--blue-main);
   }
+  .toolbar .hint {
+    font-size: 12px;
+    color: var(--mid);
+  }
   .page {
-    width: 794px;
+    width: 210mm;
+    min-height: 297mm;
     max-width: 100%;
     margin: 18px auto 28px;
     background: #fff;
-    padding: 13px 26px 9px;
+    padding: 9mm 11mm 8mm;
     box-shadow: 0 8px 28px rgba(15, 23, 42, 0.12);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
   }
 
   /* Header */
@@ -74,15 +84,15 @@
   }
   .header h1 {
     margin: 0;
-    font-size: 27px;
-    line-height: 1.06;
+    font-size: 29px;
+    line-height: 1.05;
     letter-spacing: 0.8px;
     color: var(--blue-main);
     font-weight: 800;
   }
   .tag {
     margin-top: 4px;
-    font-size: 11.4px;
+    font-size: 12.2px;
     font-weight: 700;
     color: var(--mid);
   }
@@ -94,7 +104,7 @@
   }
   .contact {
     text-align: right;
-    font-size: 10.5px;
+    font-size: 11.2px;
     color: var(--mid);
     line-height: 1.52;
   }
@@ -126,26 +136,26 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 13px;
-    height: 13px;
+    width: 14px;
+    height: 14px;
     margin-right: 6px;
     background: var(--blue-main);
     color: #fff;
-    font: 700 8.5px Arial, sans-serif;
+    font: 700 9px Arial, sans-serif;
     border-radius: 2px;
   }
   .hrule {
     height: 2px;
     background: var(--blue-main);
-    margin-top: 6px;
+    margin-top: 5px;
   }
 
   /* Unified High-Contrast Light Blue Section Titles */
   .st {
-    margin: 5px 0 2.5px;
-    font-size: 11.1px;
+    margin: 0 0 3px;
+    font-size: 12.2px;
     font-weight: 800;
-    letter-spacing: 1.15px;
+    letter-spacing: 1.1px;
     text-transform: uppercase;
     color: var(--blue-main);
     padding-bottom: 1.5px;
@@ -154,18 +164,18 @@
 
   /* Summary */
   .summary {
-    font-size: 10px;
-    line-height: 1.19;
+    font-size: 11px;
+    line-height: 1.24;
     text-align: justify;
     color: var(--ink);
   }
 
   /* Experience */
   .job {
-    margin-top: 3px;
+    margin-top: 4px;
   }
   .job:first-of-type {
-    margin-top: 1.5px;
+    margin-top: 1px;
   }
   .jh {
     display: flex;
@@ -179,7 +189,7 @@
     margin-right: 8px;
   }
   .co {
-    font-size: 11.8px;
+    font-size: 13px;
     font-weight: 800;
     color: var(--ink);
   }
@@ -189,48 +199,48 @@
     font-weight: 400;
   }
   .role {
-    font-size: 10.5px;
+    font-size: 11.4px;
     font-weight: 700;
     color: var(--blue-main);
   }
   .loc {
-    font-size: 10.3px;
+    font-size: 11.2px;
     color: var(--soft);
   }
   .dt {
-    font-size: 10.3px;
+    font-size: 11.2px;
     font-weight: 600;
     color: var(--mid);
     white-space: nowrap;
     flex: 0 0 auto;
   }
   .proj {
-    margin-top: 2px;
+    margin-top: 2.5px;
   }
   .pt {
-    font-size: 10.5px;
+    font-size: 11.5px;
     font-weight: 800;
     color: var(--proj);
     letter-spacing: 0.1px;
   }
   .cl {
-    font-size: 9.9px;
+    font-size: 10.8px;
     font-style: italic;
     font-weight: 500;
     color: var(--proj-sub);
     margin-left: 6px;
   }
   ul.b {
-    margin: 1px 0 0;
+    margin: 1.5px 0 0;
     padding: 0;
     list-style: none;
   }
   ul.b li {
     position: relative;
-    padding-left: 11px;
-    font-size: 9.9px;
-    line-height: 1.16;
-    margin-bottom: 1px;
+    padding-left: 12px;
+    font-size: 11px;
+    line-height: 1.21;
+    margin-bottom: 1.5px;
     text-align: justify;
   }
   ul.b li:before {
@@ -245,12 +255,12 @@
   table.ct {
     width: 100%;
     border-collapse: collapse;
-    font-size: 9.7px;
-    line-height: 1.16;
+    font-size: 10.6px;
+    line-height: 1.22;
   }
   table.ct td {
     white-space: nowrap;
-    padding: 0.6px 10px 0.6px 0;
+    padding: 0.8px 8px 0.8px 0;
   }
   table.ct td:last-child {
     padding-right: 0;
@@ -259,7 +269,7 @@
     color: var(--blue-main);
     font-weight: 700;
     display: inline-block;
-    width: 12px;
+    width: 11px;
   }
 
   /* Education */
@@ -267,41 +277,58 @@
     display: flex;
     justify-content: space-between;
     align-items: baseline;
-    font-size: 10.4px;
+    font-size: 11.4px;
   }
   .edu .s { font-weight: 700; color: var(--ink); }
   .edu .d { color: var(--soft); }
-  .edu .y { color: var(--mid); font-size: 10.3px; font-weight: 600; }
+  .edu .y { color: var(--mid); font-size: 11.2px; font-weight: 600; }
 
   /* Skills */
   .sk {
-    font-size: 9.8px;
-    line-height: 1.16;
-    margin-bottom: 1px;
+    font-size: 10.8px;
+    line-height: 1.22;
+    margin-bottom: 1.5px;
     text-align: justify;
+  }
+  .sk:last-child {
+    margin-bottom: 0;
   }
   .sk b {
     color: var(--blue-main);
     font-weight: 700;
   }
 
+  @page {
+    size: A4 portrait;
+    margin: 0;
+  }
   @media print {
-    html, body { background: #fff; }
-    .toolbar { display: none !important; }
+    html, body {
+      width: 210mm;
+      height: 297mm;
+      background: #fff;
+      margin: 0;
+      padding: 0;
+    }
+    .toolbar {
+      display: none !important;
+    }
     .page {
       box-shadow: none;
       margin: 0;
-      width: auto;
-      padding: 11px 26px 8px;
+      width: 210mm;
       height: 297mm;
-      overflow: hidden;
+      min-height: 297mm;
+      padding: 8mm 10mm 7mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
       page-break-after: avoid;
       break-after: avoid;
     }
-    @page { size: A4; margin: 0; }
   }
   @media (max-width: 640px) {
-    .page { padding: 18px 16px; }
+    .page { padding: 18px 16px; min-height: auto; }
     .header { flex-direction: column; }
     .contact { text-align: left; margin-top: 8px; }
     .contact .row { justify-content: flex-start; }
@@ -314,148 +341,161 @@
 <div class="toolbar">
   <button onclick="window.print()">Download PDF</button>
   <button class="alt" onclick="window.print()">Print / Save as PDF</button>
+  <span class="hint">Tip: In print settings, set <b>Paper size: A4</b>, <b>Margins: None</b>, and <b>Scale: 100%</b>.</span>
 </div>
 
 <div class="page">
   <!-- HEADER -->
-  <div class="header">
-    <div>
-      <h1>CHANDAN KUMAR</h1>
-      <div class="tag">Lead Data Scientist &amp; AI Architect · IBM Lab<i>|</i>IIT &amp; Super 30 Alumnus</div>
+  <div class="sec">
+    <div class="header">
+      <div>
+        <h1>CHANDAN KUMAR</h1>
+        <div class="tag">Lead Data Scientist &amp; AI Architect · IBM Lab<i>|</i>IIT &amp; Super 30 Alumnus</div>
+      </div>
+      <div class="contact">
+        <div class="row">
+          <span class="ic"><svg viewBox="0 0 24 24"><path d="M6.6 10.8c1.4 2.8 3.7 5 6.5 6.5l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.5.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.4 21 3 13.6 3 4.7c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.5.1.4 0 .8-.2 1L6.6 10.8z"/></svg></span>
+          +91-9199000200
+        </div>
+        <div class="row">
+          <span class="ic"><svg viewBox="0 0 24 24"><path d="M2 5.5C2 4.7 2.7 4 3.5 4h17c.8 0 1.5.7 1.5 1.5v13c0 .8-.7 1.5-1.5 1.5h-17c-.8 0-1.5-.7-1.5-1.5v-13zM4 6l8 6 8-6v-.5H4V6z"/></svg></span>
+          <a href="mailto:chandaniitismg@gmail.com">chandaniitismg@gmail.com</a>
+        </div>
+        <div class="row">
+          <span class="li">in</span>
+          <a href="https://www.linkedin.com/in/chandaniit" target="_blank">linkedin.com/in/chandaniit</a>
+        </div>
+      </div>
     </div>
-    <div class="contact">
-      <div class="row">
-        <span class="ic"><svg viewBox="0 0 24 24"><path d="M6.6 10.8c1.4 2.8 3.7 5 6.5 6.5l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.5.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.4 21 3 13.6 3 4.7c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.5.1.4 0 .8-.2 1L6.6 10.8z"/></svg></span>
-        +91-9199000200
-      </div>
-      <div class="row">
-        <span class="ic"><svg viewBox="0 0 24 24"><path d="M2 5.5C2 4.7 2.7 4 3.5 4h17c.8 0 1.5.7 1.5 1.5v13c0 .8-.7 1.5-1.5 1.5h-17c-.8 0-1.5-.7-1.5-1.5v-13zM4 6l8 6 8-6v-.5H4V6z"/></svg></span>
-        <a href="mailto:chandaniitismg@gmail.com">chandaniitismg@gmail.com</a>
-      </div>
-      <div class="row">
-        <span class="li">in</span>
-        <a href="https://www.linkedin.com/in/chandaniit" target="_blank">linkedin.com/in/chandaniit</a>
-      </div>
-    </div>
+    <div class="hrule"></div>
   </div>
-  <div class="hrule"></div>
 
   <!-- PROFESSIONAL SUMMARY -->
-  <div class="st">Professional Summary</div>
-  <div class="summary">
-    <b>IIT &amp; Super 30 Alumnus</b> and <b>Lead Data Scientist &amp; AI Architect</b> with <b>8+ years</b> building mission-critical AI—from predictive ML and Hybrid RAG to Autonomous Agents and Enterprise AI Governance—at global scale across <b>IBM Cloud, AWS, Azure, and GCP</b>. At <b>IBM Lab</b>, architected <b>Weave</b> on watsonx Orchestrate, turning plain-English specs into zero-code LangGraph agent pipelines across 60+ enterprise connectors (<b>10M+ daily API calls, 99.9% uptime, $1.5M+/yr saved</b>), and engineered core GRC capabilities for <b>watsonx.governance</b>—IBM's flagship EU AI Act compliance platform governing <b>1,000+ multi-cloud models</b> while slashing audit prep from <b>weeks to hours</b>. Delivered <b>8+</b> production systems and <b>15+</b> enterprise POCs across IBM, Accenture, Capgemini, and Clean Harbors; deep mastery in <b>Python, LLMs, LangGraph/MCP, MLOps/LLMOps, and multi-cloud architectures (IBM Cloud, AWS, Azure, GCP)</b>.
+  <div class="sec">
+    <div class="st">Professional Summary</div>
+    <div class="summary">
+      <b>IIT &amp; Super 30 Alumnus</b> and <b>Lead Data Scientist &amp; AI Architect</b> with <b>8+ years</b> building mission-critical AI—from predictive ML and Hybrid RAG to Autonomous Agents and Enterprise AI Governance—at global scale across <b>IBM Cloud, AWS, Azure, and GCP</b>. At <b>IBM Lab</b>, architected <b>Weave</b> on watsonx Orchestrate, turning plain-English specs into zero-code LangGraph agent pipelines across 60+ enterprise connectors (<b>10M+ daily API calls, 99.9% uptime, $1.5M+/yr saved</b>), and engineered core GRC capabilities for <b>watsonx.governance</b>—IBM's flagship EU AI Act compliance platform governing <b>1,000+ multi-cloud models</b> while slashing audit prep from <b>weeks to hours</b>. Delivered <b>8+</b> production systems and <b>15+</b> enterprise POCs across IBM, Accenture, Capgemini, and Clean Harbors; deep mastery in <b>Python, LLMs, LangGraph/MCP, MLOps/LLMOps, and multi-cloud architectures (IBM Cloud, AWS, Azure, GCP)</b>.
+    </div>
   </div>
 
   <!-- PROFESSIONAL EXPERIENCE -->
-  <div class="st">Professional Experience</div>
+  <div class="sec">
+    <div class="st">Professional Experience</div>
 
-  <!-- IBM LAB -->
-  <div class="job">
-    <div class="jh">
-      <div class="a"><span class="co">IBM Lab</span><span class="bar">|</span><span class="role">Lead Data Scientist</span><span class="bar">·</span><span class="loc">Bengaluru</span></div>
-      <div class="dt">Mar 2024 – Present</div>
+    <!-- IBM LAB -->
+    <div class="job">
+      <div class="jh">
+        <div class="a"><span class="co">IBM Lab</span><span class="bar">|</span><span class="role">Lead Data Scientist</span><span class="bar">·</span><span class="loc">Bengaluru</span></div>
+        <div class="dt">Mar 2024 – Present</div>
+      </div>
+
+      <div class="proj">
+        <div class="pt">IBM watsonx Orchestrate – Weave<span class="cl">Agentic AI Lifecycle Platform</span></div>
+        <ul class="b">
+          <li>Architected <b>Weave</b>, IBM's production Agentic AI Lifecycle Platform on <b>IBM watsonx Orchestrate</b>, automating <b>Create → Test → Deploy</b> — turns a plain-English requirement or BRD into a <b>LangGraph</b> Task Plan DAG (conditional routing, zero manual coding), auto-generates agents, tools and workflows as a versioned <b>Agent Pack</b>, and wires tools via <b>60+ enterprise MCP/OpenAPI connectors</b> (SAP, Salesforce, ServiceNow, Workday) with OAuth2/SAML auth transpilation.</li>
+          <li>Built a <b>gated release pipeline</b> (<b>500+ test scenarios</b>) running at <b>10M+ daily API calls</b>, <b>99.9% uptime</b> and saving <b>$1.5M+/year</b>.</li>
+        </ul>
+      </div>
+
+      <div class="proj">
+        <div class="pt">watsonx.governance<span class="cl">Enterprise AI Risk &amp; Compliance Platform · IBM Product</span></div>
+        <ul class="b">
+          <li>Engineered an integrated <b>GRC stack</b> from the ground up — <b>IBM OpenPages</b> for policy-to-metric mapping and immutable audit trails; <b>IBM OpenScale</b> for real-time fairness, drift, and hallucination monitoring with automated retraining triggers; <b>AI FactSheets</b> for machine-readable model provenance; designed a queryable <b>Governance Graph</b> linking models, risk controls, and regulatory policies and extended multi-cloud coverage to <b>AWS, GCP, and Azure</b>.</li>
+          <li>Scaled to <b>1,000+ models</b> under governed reuse — cut audit prep time from <b>weeks to hours</b>, reduced data review cycles by <b>58%</b> across <b>200+ regulatory frameworks</b> (<b>EU AI Act, NIST AI RMF, ISO 42001</b>), and designated by IBM as the flagship compliance platform for <b>EU AI Act readiness</b> across FS, healthcare, and public-sector clients.</li>
+        </ul>
+      </div>
     </div>
 
-    <div class="proj">
-      <div class="pt">IBM watsonx Orchestrate – Weave<span class="cl">Agentic AI Lifecycle Platform</span></div>
-      <ul class="b">
-        <li>Architected <b>Weave</b>, IBM's production Agentic AI Lifecycle Platform on <b>IBM watsonx Orchestrate</b>, automating <b>Create → Test → Deploy</b> — turns a plain-English requirement or BRD into a <b>LangGraph</b> Task Plan DAG (conditional routing, zero manual coding), auto-generates agents, tools and workflows as a versioned <b>Agent Pack</b>, and wires tools via <b>60+ enterprise MCP/OpenAPI connectors</b> (SAP, Salesforce, ServiceNow, Workday) with OAuth2/SAML auth transpilation.</li>
-        <li>Built a <b>gated release pipeline</b> (<b>500+ test scenarios</b>) running at <b>10M+ daily API calls</b>, <b>99.9% uptime</b> and saving <b>$1.5M+/year</b>.</li>
-      </ul>
+    <!-- ACCENTURE -->
+    <div class="job">
+      <div class="jh">
+        <div class="a"><span class="co">Accenture</span><span class="bar">|</span><span class="role">Data Science Analyst</span><span class="bar">·</span><span class="loc">Gurugram</span></div>
+        <div class="dt">Apr 2021 – Feb 2024</div>
+      </div>
+
+      <div class="proj">
+        <div class="pt">AskUB<span class="cl">GenAI Banking Document Intelligence — Hybrid RAG</span></div>
+        <ul class="b">
+          <li>Built a production <b>Hybrid RAG</b> assistant for loan agreements and compliance manuals using <b>Azure Document Intelligence</b> (hierarchical parent-linked chunking), <b>Azure AI Search</b> (HNSW dense vectors + BM25 fused via <b>Reciprocal Rank Fusion</b>), cross-encoder re-ranking, and <b>GPT-4o</b> with mandatory page-level citations.</li>
+          <li>Enhanced retrieval via <b>HyDE</b>, enforced weekly <b>RAGAS</b> release gates (faithfulness &gt;0.85, recall &gt;0.80), and achieved <b>&lt;5-minute</b> event-driven document indexing—improving compliance review efficiency by <b>35%</b>.</li>
+        </ul>
+      </div>
+
+      <div class="proj">
+        <div class="pt">DataX Data Virtualization<span class="cl">Federated Enterprise Analytics &amp; Governance Layer</span></div>
+        <ul class="b">
+          <li>Architected <b>DataX</b>, an enterprise data virtualization and federated query layer built on <b>Presto, Apache Spark, and Apache Iceberg</b>, enabling zero-copy querying across cloud warehouses, operational databases, and APIs using query pushdown, smart caching, and centralized PII masking.</li>
+          <li>Authored an enterprise <b>Data Virtualization vs. ETL decision framework</b> (latency, freshness, TCO, governance) with hybrid mitigation patterns, accelerating self-service analytics onboarding across business units.</li>
+        </ul>
+      </div>
     </div>
 
-    <div class="proj">
-      <div class="pt">watsonx.governance<span class="cl">Enterprise AI Risk &amp; Compliance Platform · IBM Product</span></div>
-      <ul class="b">
-        <li>Engineered an integrated <b>GRC stack</b> from the ground up — <b>IBM OpenPages</b> for policy-to-metric mapping and immutable audit trails; <b>IBM OpenScale</b> for real-time fairness, drift, and hallucination monitoring with automated retraining triggers; <b>AI FactSheets</b> for machine-readable model provenance; designed a queryable <b>Governance Graph</b> linking models, risk controls, and regulatory policies and extended multi-cloud coverage to <b>AWS, GCP, and Azure</b>.</li>
-        <li>Scaled to <b>1,000+ models</b> under governed reuse — cut audit prep time from <b>weeks to hours</b>, reduced data review cycles by <b>58%</b> across <b>200+ regulatory frameworks</b> (<b>EU AI Act, NIST AI RMF, ISO 42001</b>), and designated by IBM as the flagship compliance platform for <b>EU AI Act readiness</b> across FS, healthcare, and public-sector clients.</li>
-      </ul>
-    </div>
-  </div>
-
-  <!-- ACCENTURE -->
-  <div class="job">
-    <div class="jh">
-      <div class="a"><span class="co">Accenture</span><span class="bar">|</span><span class="role">Data Science Analyst</span><span class="bar">·</span><span class="loc">Gurugram</span></div>
-      <div class="dt">Apr 2021 – Feb 2024</div>
+    <!-- CAPGEMINI -->
+    <div class="job">
+      <div class="jh">
+        <div class="a"><span class="co">Capgemini</span><span class="bar">|</span><span class="role">Process Lead</span><span class="bar">·</span><span class="loc">Bengaluru</span></div>
+        <div class="dt">Feb 2021 – Mar 2021</div>
+      </div>
+      <div class="proj">
+        <ul class="b">
+          <li>Designed an end-to-end <b>Azure cloud analytics architecture</b> (ingestion, transformation, orchestration, BI) and migration roadmap for an enterprise client, <b>accelerating delivery timelines by 25%</b>.</li>
+        </ul>
+      </div>
     </div>
 
-    <div class="proj">
-      <div class="pt">AskUB<span class="cl">GenAI Banking Document Intelligence — Hybrid RAG</span></div>
-      <ul class="b">
-        <li>Built a production <b>Hybrid RAG</b> assistant for loan agreements and compliance manuals using <b>Azure Document Intelligence</b> (hierarchical parent-linked chunking), <b>Azure AI Search</b> (HNSW dense vectors + BM25 fused via <b>Reciprocal Rank Fusion</b>), cross-encoder re-ranking, and <b>GPT-4o</b> with mandatory page-level citations.</li>
-        <li>Enhanced retrieval via <b>HyDE</b>, enforced weekly <b>RAGAS</b> release gates (faithfulness &gt;0.85, recall &gt;0.80), and achieved <b>&lt;5-minute</b> event-driven document indexing—improving compliance review efficiency by <b>35%</b>.</li>
-      </ul>
-    </div>
+    <!-- CLEAN HARBORS -->
+    <div class="job">
+      <div class="jh">
+        <div class="a"><span class="co">Clean Harbors</span><span class="bar">|</span><span class="role">Data Scientist</span><span class="bar">·</span><span class="loc">Hyderabad</span></div>
+        <div class="dt">Jun 2018 – Jan 2021</div>
+      </div>
 
-    <div class="proj">
-      <div class="pt">DataX Data Virtualization<span class="cl">Federated Enterprise Analytics &amp; Governance Layer</span></div>
-      <ul class="b">
-        <li>Architected <b>DataX</b>, an enterprise data virtualization and federated query layer built on <b>Presto, Apache Spark, and Apache Iceberg</b>, enabling zero-copy querying across cloud warehouses, operational databases, and APIs using query pushdown, smart caching, and centralized PII masking.</li>
-        <li>Authored an enterprise <b>Data Virtualization vs. ETL decision framework</b> (latency, freshness, TCO, governance) with hybrid mitigation patterns, accelerating self-service analytics onboarding across business units.</li>
-      </ul>
-    </div>
-  </div>
+      <div class="proj">
+        <div class="pt">Waste Classification Code (WCC)<span class="cl">EPA-Compliant Hazardous Waste ML System</span></div>
+        <ul class="b">
+          <li>Designed, developed, and fine-tuned multi-class <b>Waste Classification Code prediction models</b> on chemical and physical waste profiles with stringent data-quality checks, owning delivery end-to-end (Azure, Python, SQL).</li>
+          <li>Achieved <b>92%</b> code-assignment accuracy and cut manual categorization effort by <b>30%</b>.</li>
+        </ul>
+      </div>
 
-  <!-- CAPGEMINI -->
-  <div class="job">
-    <div class="jh">
-      <div class="a"><span class="co">Capgemini</span><span class="bar">|</span><span class="role">Process Lead</span><span class="bar">·</span><span class="loc">Bengaluru</span></div>
-      <div class="dt">Feb 2021 – Mar 2021</div>
-    </div>
-    <div class="proj">
-      <ul class="b">
-        <li>Designed an end-to-end <b>Azure cloud analytics architecture</b> (ingestion, transformation, orchestration, BI) and migration roadmap for an enterprise client, <b>accelerating delivery timelines by 25%</b>.</li>
-      </ul>
-    </div>
-  </div>
-
-  <!-- CLEAN HARBORS -->
-  <div class="job">
-    <div class="jh">
-      <div class="a"><span class="co">Clean Harbors</span><span class="bar">|</span><span class="role">Data Scientist</span><span class="bar">·</span><span class="loc">Hyderabad</span></div>
-      <div class="dt">Jun 2018 – Jan 2021</div>
-    </div>
-
-    <div class="proj">
-      <div class="pt">Waste Classification Code (WCC)<span class="cl">EPA-Compliant Hazardous Waste ML System</span></div>
-      <ul class="b">
-        <li>Designed, developed, and fine-tuned multi-class <b>Waste Classification Code prediction models</b> on chemical and physical waste profiles with stringent data-quality checks, owning delivery end-to-end (Azure, Python, SQL).</li>
-        <li>Achieved <b>92%</b> code-assignment accuracy and cut manual categorization effort by <b>30%</b>.</li>
-      </ul>
-    </div>
-
-    <div class="proj">
-      <div class="pt">Invoice Audit<span class="cl">Billing Anomaly Detection &amp; Revenue Protection</span></div>
-      <ul class="b">
-        <li>Developed and deployed an automated <b>invoice audit</b> pipeline combining machine learning and statistical analysis (Azure, Python, SQL).</li>
-        <li>Achieved <b>95%</b> anomaly-detection accuracy and cut manual audit time by <b>40%</b>, protecting billing revenue.</li>
-      </ul>
+      <div class="proj">
+        <div class="pt">Invoice Audit<span class="cl">Billing Anomaly Detection &amp; Revenue Protection</span></div>
+        <ul class="b">
+          <li>Developed and deployed an automated <b>invoice audit</b> pipeline combining machine learning and statistical analysis (Azure, Python, SQL).</li>
+          <li>Achieved <b>95%</b> anomaly-detection accuracy and cut manual audit time by <b>40%</b>, protecting billing revenue.</li>
+        </ul>
+      </div>
     </div>
   </div>
 
   <!-- CERTIFICATIONS -->
-  <div class="st">Certifications &amp; Badges</div>
-  <table class="ct">
-    <tr><td><span class="bu">&bull;</span><b>Oracle</b> - Cloud Infrastructure Certified Architect Associate</td><td><span class="bu">&bull;</span><b>Northwestern University</b> - Analytics &amp; AI</td><td><span class="bu">&bull;</span><b>IBM</b> - AI Associate Data Scientist</td></tr>
-    <tr><td><span class="bu">&bull;</span><b>IBM</b> - Solution Architect – Kubernetes &amp; Cloud Paks</td><td><span class="bu">&bull;</span><b>Databricks Academy</b> - GenAI Fundamentals</td><td><span class="bu">&bull;</span><b>Anthropic</b> - MCP: Advanced Topics</td></tr>
-    <tr><td><span class="bu">&bull;</span><b>Oracle</b> - Agentic AI Foundations Associate</td><td><span class="bu">&bull;</span><b>Hugging Face</b> - AI Agents Fundamentals</td><td><span class="bu">&bull;</span><b>IBM</b> - Trustworthy AI &amp; AI Ethics</td></tr>
-    <tr><td><span class="bu">&bull;</span><b>LangChain Academy</b> - LangGraph &amp; LangSmith</td><td><span class="bu">&bull;</span><b>Stanford University</b> - Machine Learning</td><td><span class="bu">&bull;</span><b>Microsoft</b> - Azure Machine Learning</td></tr>
-    <tr><td><span class="bu">&bull;</span><b>Duke University</b> - DevOps, DataOps, MLOps</td><td><span class="bu">&bull;</span><b>IBM</b> - Generative &amp; Agentic AI Foundation</td><td></td></tr>
-  </table>
+  <div class="sec">
+    <div class="st">Certifications &amp; Badges</div>
+    <table class="ct">
+      <tr><td><span class="bu">&bull;</span><b>Oracle</b> - Cloud Infrastructure Certified Architect Associate</td><td><span class="bu">&bull;</span><b>Northwestern University</b> - Analytics &amp; AI</td><td><span class="bu">&bull;</span><b>IBM</b> - AI Associate Data Scientist</td></tr>
+      <tr><td><span class="bu">&bull;</span><b>IBM</b> - Solution Architect – Kubernetes &amp; Cloud Paks</td><td><span class="bu">&bull;</span><b>Databricks Academy</b> - GenAI Fundamentals</td><td><span class="bu">&bull;</span><b>Anthropic</b> - MCP: Advanced Topics</td></tr>
+      <tr><td><span class="bu">&bull;</span><b>Oracle</b> - Agentic AI Foundations Associate</td><td><span class="bu">&bull;</span><b>Hugging Face</b> - AI Agents Fundamentals</td><td><span class="bu">&bull;</span><b>IBM</b> - Trustworthy AI &amp; AI Ethics</td></tr>
+      <tr><td><span class="bu">&bull;</span><b>LangChain Academy</b> - LangGraph &amp; LangSmith</td><td><span class="bu">&bull;</span><b>Stanford University</b> - Machine Learning</td><td><span class="bu">&bull;</span><b>Microsoft</b> - Azure Machine Learning</td></tr>
+      <tr><td><span class="bu">&bull;</span><b>Duke University</b> - DevOps, DataOps, MLOps</td><td><span class="bu">&bull;</span><b>IBM</b> - Generative &amp; Agentic AI Foundation</td><td></td></tr>
+    </table>
+  </div>
 
   <!-- EDUCATION -->
-  <div class="st">Education</div>
-  <div class="edu">
-    <div><span class="s">IIT (ISM) Dhanbad</span> <span class="d">| B.Tech</span></div>
-    <div class="y">2013 – 2017</div>
+  <div class="sec">
+    <div class="st">Education</div>
+    <div class="edu">
+      <div><span class="s">IIT (ISM) Dhanbad</span> <span class="d">| B.Tech</span></div>
+      <div class="y">2013 – 2017</div>
+    </div>
   </div>
 
   <!-- TECHNICAL SKILLS -->
-  <div class="st">Technical Skills</div>
-  <div class="sk"><b>Agentic AI, GenAI &amp; Governance:</b> IBM watsonx Orchestrate, IBM watsonx.governance, LangGraph, LangChain, CrewAI, AutoGen, Model Context Protocol (MCP), Multi-Agent DAGs, Hybrid RAG (BM25 + Dense + RRF), GraphRAG, RAGAS, Guardrails, GPT-4o, Anthropic Claude, IBM Granite, LoRA/QLoRA, AIF360, SHAP/LIME, EU AI Act, NIST AI RMF, ISO 42001</div>
-  <div class="sk"><b>Machine Learning &amp; Programming:</b> Python (PyTorch, TensorFlow, Scikit-learn, XGBoost, Pandas, NumPy), SQL, FastAPI, Time-Series Forecasting, Anomaly Detection, Statistical Modeling, A/B Testing, Power BI, Tableau</div>
-  <div class="sk"><b>Cloud, Data Engineering &amp; LLMOps:</b> IBM watsonx.ai, IBM OpenPages, IBM OpenScale, AI FactSheets, IBM Cloud/OpenShift, AWS (Bedrock, SageMaker, S3), Azure (OpenAI, AI Search, Document Intelligence, AI Foundry, ML, Databricks, Data Factory), GCP Vertex AI, PySpark, Apache Iceberg, Docker, Kubernetes, Redis, OpenTelemetry, CI/CD</div>
+  <div class="sec">
+    <div class="st">Technical Skills</div>
+    <div class="sk"><b>Agentic AI, GenAI &amp; Governance:</b> IBM watsonx Orchestrate, IBM watsonx.governance, LangGraph, LangChain, CrewAI, AutoGen, Model Context Protocol (MCP), Multi-Agent DAGs, Hybrid RAG (BM25 + Dense + RRF), GraphRAG, RAGAS, Guardrails, GPT-4o, Anthropic Claude, IBM Granite, LoRA/QLoRA, AIF360, SHAP/LIME, EU AI Act, NIST AI RMF, ISO 42001</div>
+    <div class="sk"><b>Machine Learning &amp; Programming:</b> Python (PyTorch, TensorFlow, Scikit-learn, XGBoost, Pandas, NumPy), SQL, FastAPI, Time-Series Forecasting, Anomaly Detection, Statistical Modeling, A/B Testing, Power BI, Tableau</div>
+    <div class="sk"><b>Cloud, Data Engineering &amp; LLMOps:</b> IBM watsonx.ai, IBM OpenPages, IBM OpenScale, AI FactSheets, IBM Cloud/OpenShift, AWS (Bedrock, SageMaker, S3), Azure (OpenAI, AI Search, Document Intelligence, AI Foundry, ML, Databricks, Data Factory), GCP Vertex AI, PySpark, Apache Iceberg, Docker, Kubernetes, Redis, OpenTelemetry, CI/CD</div>
+  </div>
 </div>
 
 </body>
