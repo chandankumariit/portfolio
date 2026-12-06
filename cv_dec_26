@@ -1,0 +1,156 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><title>Chandan Kumar - Resume</title><meta name="viewport" content="width=device-width,initial-scale=1"><style>
+:root{--navy:#163A64;--ink:#1A1A1A;--mid:#333;--soft:#5F6670;--sep:#A9B2C0;--rule:#D3DAE4}
+*{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+html,body{margin:0;padding:0;background:#e9edf2;color:var(--ink);font-family:Arial,"Liberation Sans",Helvetica,sans-serif;text-align:left;-webkit-font-smoothing:antialiased}
+.toolbar{position:sticky;top:0;z-index:50;display:flex;justify-content:center;padding:14px 0;background:#e9edf2}
+.toolbar button{font:600 13px Arial,Helvetica,sans-serif;margin:0 5px;padding:9px 18px;border-radius:6px;cursor:pointer;color:#fff;background:var(--navy);border:1.4px solid var(--navy)}
+.toolbar button.alt{background:#fff;color:var(--navy)}
+.page{width:794px;max-width:100%;margin:0 auto 24px;background:#fff;padding:14px 26px 8px;box-shadow:0 6px 24px rgba(20,30,50,.14)}
+.header{display:flex;justify-content:space-between;align-items:flex-start}
+.header h1{margin:0;font-size:28px;line-height:1.1;letter-spacing:.6px;color:var(--navy);font-weight:800}
+.tag{margin-top:5px;font-size:11.5px;font-weight:700;color:var(--mid)}
+.tag i{font-style:normal;color:var(--sep);margin:0 8px;font-weight:400}
+.contact{text-align:right;font-size:11px;color:var(--mid);line-height:1.75;margin-top:-11px}
+.contact a{color:var(--mid);text-decoration:none}
+.contact .row{display:flex;align-items:center;justify-content:flex-end}
+.ic{display:inline-flex;width:13px;height:13px;margin-right:7px}
+.ic svg{width:13px;height:13px;fill:var(--navy)}
+.li{display:inline-flex;align-items:center;justify-content:center;width:14px;height:14px;margin-right:7px;background:var(--navy);color:#fff;font:700 8.5px Arial,sans-serif;border-radius:2px}
+.hrule{height:1.8px;background:var(--navy);margin-top:8px}
+.st{margin:5px 0 0;font-size:11.8px;font-weight:800;letter-spacing:1.1px;text-transform:uppercase;color:var(--navy);padding-bottom:2px;border-bottom:.7px solid var(--rule);margin-bottom:4px}
+.summary{font-size:10.4px;line-height:1.22;text-align:justify;color:var(--ink)}
+.grid{display:flex;align-items:flex-start}
+.l{flex:0 0 54%;max-width:54%;margin-right:3.5%}
+.r{flex:0 0 42.5%;max-width:42.5%}
+.job{margin-top:2px}.job:first-of-type{margin-top:2px}
+.jh{display:flex;justify-content:space-between;align-items:baseline}
+.jh .a{flex:1 1 auto;min-width:0;margin-right:8px}
+.co{font-size:12.6px;font-weight:800;color:var(--ink)}
+.bar{color:var(--sep);margin:0 7px;font-weight:400}
+.role{font-size:10.8px;font-weight:700;color:var(--navy)}
+.loc{font-size:10.8px;color:var(--soft)}
+.dt{font-size:10.8px;color:var(--mid);white-space:nowrap;flex:0 0 auto}
+.proj{margin-top:2px}
+.pt{font-size:10.8px;font-weight:700;color:var(--ink)}
+.cl{font-size:10.4px;font-style:italic;font-weight:400;color:var(--soft);margin-left:7px}
+ul.b{margin:2px 0 0;padding:0;list-style:none}
+ul.b li{position:relative;padding-left:12px;font-size:10.4px;line-height:1.17;margin-bottom:.8px;text-align:justify}
+ul.b li:before{content:"\2022";position:absolute;left:0;color:var(--ink)}
+.lab{font-weight:700;color:var(--navy)}
+table.ct{width:100%;border-collapse:collapse;font-size:10px;line-height:1.2}table.ct td{white-space:nowrap;padding:1px 10px 1px 0}table.ct td:last-child{padding-right:0}.bu{color:var(--navy);font-weight:700;display:inline-block;width:12px}
+ul.c li{position:relative;padding-left:12px;font-size:10.9px;line-height:1.2;margin-bottom:2px;break-inside:avoid}
+ul.c li:before{content:"\2022";position:absolute;left:0;color:var(--navy);font-weight:700}
+.edu{display:flex;justify-content:space-between;align-items:baseline;font-size:10.8px}
+.edu .s{font-weight:700}.edu .d{color:var(--soft)}.edu .y{color:var(--mid);font-size:10.8px}
+.sk{font-size:10.2px;line-height:1.18;margin-bottom:1px;text-align:justify}.sk b{color:var(--navy);font-weight:700}
+.sd{height:.8px;background:var(--rule);margin:8px 0}
+@media screen and (max-width:640px){.page{padding:20px 16px}.grid{flex-direction:column}.l,.r{max-width:100%;flex:1 1 100%;margin-right:0}.header{flex-direction:column}.contact{text-align:left;margin-top:8px}.contact .row{justify-content:flex-start}}
+mark{background:#fff3a3;color:inherit}.pr{display:flex;align-items:baseline}.pr .cl{flex:1 1 auto;min-width:0}.pr .dt{margin-left:auto;padding-left:8px;font-style:italic;color:var(--soft)}.xp{margin:2px 0 2px 0;padding-left:0}
+.xi{position:relative;padding:2px 0 3px}
+.xh{display:flex;justify-content:space-between;align-items:baseline}
+.xa{display:flex;align-items:baseline;flex:1 1 auto;min-width:0}
+.xa::before{content:"\2022";font-size:12px;color:var(--ink);margin:0 7px 0 3px}
+.xc{font-size:13.2px;font-weight:800;color:var(--ink);letter-spacing:.1px}
+.xr{font-size:10.8px;font-weight:700;color:var(--navy);margin-left:9px;padding-left:9px;border-left:1.5px solid var(--sep)}
+.xl{font-size:10px;color:var(--soft);margin-left:9px}
+.xd{flex:0 0 auto;font-size:10.8px;font-weight:400;color:var(--mid);white-space:nowrap}
+.xs{margin:1px 0 0 17px;font-size:10px;line-height:1.3;color:var(--mid)}
+.xs b{color:var(--ink)}
+
+.page{padding:26px 26px 14px}
+.header h1{font-size:31px}
+.tag{font-size:13.5px;margin-top:6px}
+.contact{font-size:12px;line-height:1.8}
+.st{font-size:13.6px;margin:11px 0 6px;padding-bottom:3px;break-after:avoid;page-break-after:avoid}
+.summary{font-size:12.4px;line-height:1.38;text-align:left}
+.xp{margin:2px 0 0}
+.xi{padding:3px 0 4px}
+.xc{font-size:14.6px}.xr{font-size:12.4px}.xl{font-size:11.6px}.xd{font-size:12.2px}
+.xa::before{font-size:14px}
+.proj{margin-top:9px;break-inside:avoid;page-break-inside:avoid}
+.pt{font-size:13.2px}.cl{font-size:12px}
+ul.b{margin-top:3px}
+ul.b li{font-size:12.2px;line-height:1.34;margin-bottom:2.5px;padding-left:14px;text-align:left}
+table.ct{font-size:12.2px;line-height:1.4}table.ct td{padding:1.5px 22px 1.5px 0}.bu{width:14px}
+.edu{font-size:12.6px}.edu .y{font-size:12.6px}
+.sk{font-size:12px;line-height:1.36;margin-bottom:4px;text-align:left}
+
+.contact{margin-top:0}
+.tag{font-size:14px}
+.summary{font-size:13px;line-height:1.4}
+.xc{font-size:15px}.xr{font-size:13px}.xl{font-size:12px}.xd{font-size:12.8px}
+.pt{font-size:13.8px}.cl{font-size:12.6px}
+ul.b li{font-size:12.9px;line-height:1.36;margin-bottom:3px}
+table.ct{font-size:12.6px}
+.edu,.edu .y{font-size:13px}
+.sk{font-size:12.7px;line-height:1.4;margin-bottom:5px}
+.st{font-size:14px}
+.ct a.cl2{color:inherit;text-decoration:underline;text-decoration-color:#9aa4b2;text-underline-offset:2px;display:inline;flex:none;margin:0}
+/* ---- PDF text-order fix: no positioned elements, so Chrome writes text in reading order ---- */
+ul.b li,ul.c li{position:static!important;padding-left:13px!important}
+ul.b li:before,ul.c li:before{position:static!important;display:inline-block;width:13px;margin-left:-13px;text-indent:0}
+.xi{position:static!important}
+/* ---- Page margins ----
+   Margins live inside the page (padding), not in @page, so they stay even when the
+   print dialog is set to "Margins: None". "clone" repeats them on every printed page. */
+.page{padding:8mm 9mm}
+.hint{align-self:center;margin-left:10px;font-size:12px;color:var(--soft)}
+@page{size:A4;margin:0}
+@media screen and (max-width:640px){.page{padding:20px 16px}.toolbar{flex-direction:column;align-items:center;gap:6px}}
+@media print{
+ html,body{background:#fff}
+ .toolbar{display:none!important}
+ .page{width:210mm;max-width:100%;margin:0;box-shadow:none;padding:8mm 9mm;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+ .xi,table.ct tr,.edu,.sk,.proj{break-inside:avoid;page-break-inside:avoid}
+ .st{break-after:avoid;page-break-after:avoid}
+ ul.b li{orphans:2;widows:2}
+}
+/* fit within margins on 2 pages */
+.page,.summary{}
+.summary{font-size:12.6px;line-height:1.38}
+ul.b li{font-size:12.5px;line-height:1.37;margin-bottom:2px}
+table.ct{font-size:12px}table.ct td{padding-right:10px}table.ct td:last-child{padding-right:0}
+.sk{font-size:12.3px;line-height:1.37}
+.st{margin-top:10px}.proj{margin-top:7px}
+</style></head><body><div class="toolbar"><button onclick="window.print()">Download PDF</button><span class="hint">Save as PDF · Paper: A4 · Margins: Default</span></div><div class="page"><div class="header"><div><h1>CHANDAN KUMAR</h1><div class="tag">Lead Data Scientist · AI Architect · IIT &amp; Super 30 Alumnus</div></div><div class="contact"><div class="row"><span class="ic"><svg viewBox="0 0 24 24"><path d="M6.6 10.8c1.4 2.8 3.7 5 6.5 6.5l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.5.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.4 21 3 13.6 3 4.7c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.5.1.4 0 .8-.2 1L6.6 10.8z"/></svg></span>+91-9199000200</div><div class="row"><span class="ic"><svg viewBox="0 0 24 24"><path d="M2 5.5C2 4.7 2.7 4 3.5 4h17c.8 0 1.5.7 1.5 1.5v13c0 .8-.7 1.5-1.5 1.5h-17c-.8 0-1.5-.7-1.5-1.5v-13zM4 6l8 6 8-6v-.5H4V6z"/></svg></span><a href="mailto:chandaniitismg@gmail.com">chandaniitismg@gmail.com</a></div><div class="row"><span class="li">in</span><a href="https://www.linkedin.com/in/chandaniit" target="_blank">linkedin.com/in/chandaniit</a></div></div></div><div class="hrule"></div><div class="st">Professional Summary</div><div class="summary">IIT Graduate &amp; Super 30 Alumnus, and <b>Lead Data Scientist</b> with <b>nearly 9 years</b> of experience in Data Science, Machine Learning, Generative AI, LangChain, LangGraph, LangSmith, LLMs, and Agentic AI. <b>Microsoft Azure, Oracle, and IBM Certified</b>, with expertise in architecting, designing, developing, and delivering <b>scalable, enterprise-grade AI solutions</b> across technology, banking, finance, energy, and environmental sectors. Proficient in Data Science, Generative AI, Agentic AI, LLMs, LangChain, LangGraph, LangSmith, Python, SQL, Power BI, and cloud platforms (Azure, AWS, Oracle, GCP, and IBM Cloud), with a strong focus on innovation, scalability, and <b>measurable business impact</b>.</div><div class="st">Certifications &amp; Badges</div><table class="ct">
+<tr><td><span class="bu">&bull;</span><a class="cl2" href="https://learn.microsoft.com/en-us/users/kumarchandan-7232/credentials/d9ae94d0322c5b7a?ref=https%3A%2F%2Fwww.linkedin.com%2F" target="_blank" rel="noopener"><b>Microsoft</b> - Azure AI Apps and Agents Developer Associate</a></td><td><span class="bu">&bull;</span><a class="cl2" href="https://www.credly.com/badges/9075a6ce-47f4-4318-95bf-6eef2d551c52/public_url" target="_blank" rel="noopener"><b>IBM</b> - Certified Architect, Cloud Pak for Data V4.7</a></td></tr><tr><td><span class="bu">&bull;</span><a class="cl2" href="https://catalog-education.oracle.com/ords/certview/sharebadge?id=C649B421DDA1D303B9B2D71746628160EB17EF682CC13D7B277B5126B47BCA08" target="_blank" rel="noopener"><b>Oracle</b> - Cloud Infrastructure Certified Architect Associate</a></td><td><span class="bu">&bull;</span><a class="cl2" href="https://execedcertificate.kellogg.northwestern.edu/30a4f775-ab2b-4e8e-9203-2478ba9579c6#acc.ePQvUj03" target="_blank" rel="noopener"><b>Northwestern Kellogg</b> - Leading with Analytics &amp; AI</a></td></tr><tr><td><span class="bu">&bull;</span><a class="cl2" href="https://www.udemy.com/certificate/UC-c5c82c27-8450-41e7-aa6a-2c0dae7f6917/" target="_blank" rel="noopener"><b>Udemy</b> - The Forward Deployed Engineer &amp; Agentic AI Architect</a></td><td><span class="bu">&bull;</span><a class="cl2" href="https://www.credly.com/badges/48d95df8-38c9-4631-8c60-2f205c13aa1c/public_url" target="_blank" rel="noopener"><b>IBM</b> - Certified watsonx Generative AI Engineer – Associate</a></td></tr><tr><td><span class="bu">&bull;</span><a class="cl2" href="https://www.credly.com/badges/a8e86bd0-d364-40aa-b8d2-c3484edfa276/public_url" target="_blank" rel="noopener"><b>IBM</b> - Solution Architect for Kubernetes and IBM Cloud Paks</a></td><td><span class="bu">&bull;</span><a class="cl2" href="https://verify.skilljar.com/c/2mv9z8awsmo4" target="_blank" rel="noopener"><b>Anthropic</b> - MCP: Advanced Topics</a></td></tr><tr><td><span class="bu">&bull;</span><a class="cl2" href="https://credentials.databricks.com/cabc1168-8a6a-4927-94c6-66449c9f2ede#acc.xdNc3e01" target="_blank" rel="noopener"><b>Databricks</b> - Azure Databricks Platform Architect</a></td><td><span class="bu">&bull;</span><a class="cl2" href="https://catalog-education.oracle.com/ords/certview/sharebadge?id=81F6F17DE50F2F7834AD807FCC796506BBD9E3F92ACECCC7E7BD6699C129814A" target="_blank" rel="noopener"><b>Oracle</b> - Agentic AI Certified Foundations Associate</a></td></tr></table><div class="st">Professional Experience</div>
+
+<div class="xp">
+<div class="xi cur"><div class="xh"><div class="xa"><span class="xc">IBM Lab</span><span class="xr">Lead Data Scientist</span><span class="xl"><svg viewBox="0 0 24 24" width="8" height="8" style="vertical-align:-0.5px;margin-right:3px;fill:#8A94A3"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>Bengaluru</span></div><div class="xd">Mar 2024 – Present</div></div></div>
+<div class="xi"><div class="xh"><div class="xa"><span class="xc">Accenture</span><span class="xr">Data Science Analyst</span><span class="xl"><svg viewBox="0 0 24 24" width="8" height="8" style="vertical-align:-0.5px;margin-right:3px;fill:#8A94A3"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>Gurugram</span></div><div class="xd">Apr 2021 – Feb 2024</div></div></div>
+<div class="xi"><div class="xh"><div class="xa"><span class="xc">Capgemini</span><span class="xr">Process Lead</span><span class="xl"><svg viewBox="0 0 24 24" width="8" height="8" style="vertical-align:-0.5px;margin-right:3px;fill:#8A94A3"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>Bengaluru</span></div><div class="xd">Feb 2021 – Mar 2021</div></div></div>
+<div class="xi"><div class="xh"><div class="xa"><span class="xc">Clean Harbors</span><span class="xr">Data Scientist</span><span class="xl"><svg viewBox="0 0 24 24" width="8" height="8" style="vertical-align:-0.5px;margin-right:3px;fill:#8A94A3"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>Hyderabad</span></div><div class="xd">Jun 2018 – Jan 2021</div></div></div>
+</div>
+
+<div class="st">Key Projects</div>
+<div class="proj"><div class="pt pr">Weave<span class="cl">BRD-to-Agent Pack Generation Platform · IBM watsonx Orchestrate</span><span class="dt">IBM Lab</span></div><ul class="b">
+<li>Architected <b>Weave</b>, an AI-powered, chat-based agent development platform integrated with <b>IBM watsonx Orchestrate</b>, transforming <b>Business Requirements Documents (BRDs)</b> and natural-language instructions into ready-to-use <b>Python tools</b> and <b>agent YAML</b> configurations, packaged as an <b>Agent Pack</b>.</li>
+<li>Enabled in-chat review and refinement of generated artifacts, followed by <b>one-click Agent Pack import</b> into watsonx Orchestrate for agent testing and deployment, streamlining development and reducing manual Python and YAML authoring.</li>
+</ul></div>
+<div class="proj"><div class="pt pr">Ask HR<span class="cl">Enterprise Agentic AI Employee Support Assistant · IBM watsonx Orchestrate</span><span class="dt">IBM Lab</span></div><ul class="b">
+<li>Architected an enterprise <b>multi-agent HR assistant</b> using <b>IBM watsonx Orchestrate</b>, implementing a <b>supervisor-led architecture</b> to route employee queries to specialized knowledge and action agents covering HR policies, benefits, leave management, payslips, and service-ticket creation, with <b>source-grounded RAG</b> responses.</li>
+<li>Designed enterprise security and governance controls incorporating <b>role-based authorization</b>, <b>PII filtering</b>, <b>fail-closed guardrails</b>, <b>confidence-based fallback</b>, and <b>human escalation</b> for sensitive or low-confidence queries, supporting secure and auditable employee interactions.</li>
+</ul></div>
+<div class="proj"><div class="pt pr">TokenTrim<span class="cl">Intelligent Context &amp; Token Optimization</span><span class="dt">IBM Lab</span></div><ul class="b">
+<li>Designed and developed <b>TokenTrim</b>, a Python-based context optimization tool for <b>IBM watsonx Orchestrate</b> that detects structured JSON and supported HTML in tool outputs and applies <b>TOON encoding</b>, safe <b>HTML minification</b>, and controlled <b>Emmet-based compaction</b>, achieving <b>10–40% token reduction</b> across tested inputs.</li>
+<li>Implemented <b>round-trip validation</b>, tokenizer-based net-savings measurement, and <b>automatic fallback</b> to original payloads, preserving data integrity while optimizing context consumption; designed extensibility for <b>Langfuse observability</b> and <b>A/B-based response-quality evaluation</b>.</li>
+</ul></div>
+<div class="proj"><div class="pt pr">BankAssist<span class="cl">GenAI Banking Document Intelligence — Hybrid RAG</span><span class="dt">Accenture</span></div><ul class="b">
+<li>Built <b>BankAssist</b>, a production <b>Hybrid RAG</b> assistant for banking document Q&amp;A (loan agreements, policies, compliance manuals) on <b>Azure</b>: <b>Document Intelligence</b> parsing with hierarchical, parent-linked chunking → <b>text-embedding-3-large</b> vectors in <b>Azure AI Search (HNSW)</b> → dense + BM25 retrieval fused via <b>Reciprocal Rank Fusion</b> and <b>cross-encoder re-ranking</b> → <b>GPT-4o</b> answers with mandatory <b>page-level citations</b>, so every response is traceable and defensible.</li>
+<li>Boosted retrieval with <b>HyDE</b>, gated releases with weekly <b>RAGAS</b> checks (<b>faithfulness &gt;0.85, recall &gt;0.80</b>) and kept new documents searchable in <b>&lt;5 minutes</b> via event-driven indexing; improved document-processing efficiency by <b>35%</b>.</li>
+</ul></div>
+<div class="proj"><div class="pt pr">CustomerX<span class="cl">AI-Powered Banking Customer Intelligence &amp; Offer Prediction Engine (AWS)</span><span class="dt">Accenture</span></div><ul class="b">
+<li>Developed <b>machine learning models</b> for <b>customer segmentation</b> and <b>cross-sell / up-sell propensity prediction</b>, identifying customers most likely to purchase banking products such as credit cards, personal loans, insurance, and investments.</li>
+<li>Built an <b>end-to-end AWS pipeline</b> using <b>Amazon S3, AWS Glue, Athena, and SageMaker</b> for data processing, feature engineering, model training, and deployment, achieving <b>92% prediction accuracy</b> and reducing manual campaign-targeting efforts by <b>30%</b>.</li>
+</ul></div>
+<div class="proj"><div class="pt pr">Waste Classification Code (WCC)<span class="cl">EPA-Compliant Hazardous Waste ML System</span><span class="dt">Clean Harbors</span></div><ul class="b">
+<li>Designed, developed and fine-tuned <b>Waste Classification Code prediction models</b> for EPA-compliant hazardous-waste handling, classifying similar waste codes by physical properties on a comprehensive dataset with stringent data-quality checks; owned the project from ideation to implementation (Azure, Python, SQL).</li>
+<li>Achieved <b>92%</b> code-assignment accuracy and cut manual effort by <b>30%</b>.</li>
+</ul></div>
+<div class="proj"><div class="pt pr">Invoice Audit &amp; Revenue Prediction<span class="cl">Billing Anomaly Detection &amp; Revenue Protection</span><span class="dt">Clean Harbors</span></div><ul class="b">
+<li>Developed and deployed an <b>invoice audit and revenue-prediction</b> solution combining machine learning and statistical analysis, then automated the end-to-end pipeline (Azure, Python, SQL).</li>
+<li>Achieved <b>95%</b> anomaly-detection accuracy and cut manual audit time by <b>40%</b>, protecting billing revenue.</li>
+</ul></div>
+
+<div class="st">Education</div><div class="edu"><div><span class="s">IIT (ISM) Dhanbad</span> <span class="d">| B.Tech</span></div><div class="y">2013 – 2017</div></div><div class="st">Technical Skills</div><div class="sk"><b>AI &amp; Enterprise Architecture:</b> Enterprise AI Architecture, Generative AI, Agentic AI, Multi-Agent Orchestration, Agent Orchestration, Prompt Engineering, Context Engineering, Prompt &amp; Token Optimization, Enterprise RAG, Advanced RAG, GraphRAG, Hybrid Retrieval (BM25 + Dense Retrieval), Embeddings, Vector Search, Reranking, Knowledge Engineering, Ontology &amp; Taxonomy Design, Knowledge Graphs, Semantic Modeling, LangGraph, LangChain, CrewAI, AutoGen, IBM watsonx Orchestrate, Model Context Protocol (MCP), AI Reasoning, GPT-4o, Anthropic Claude, IBM Granite, Hugging Face Transformers, LLM Fine-Tuning (LoRA / QLoRA), RLHF, Model Serving, LLMOps, RAG &amp; LLM Evaluation, AI Guardrails, Hallucination Guardrails, Responsible AI, Explainable AI (SHAP / LIME)</div><div class="sk"><b>Data Engineering &amp; Architecture:</b> Data Architecture, ETL/ELT Pipelines, Data Integration, Data Modeling, Distributed Data Processing, PySpark, Apache Spark, Azure Data Factory, Azure Databricks, BigQuery, SQL, NoSQL, MySQL, MongoDB, Metadata Management, Data Governance</div><div class="sk"><b>Cloud, Security &amp; Production Architecture:</b> Scalable AI Systems, Scalability &amp; High Availability, Enterprise Security, AI Security, Identity &amp; Access Management (IAM), API Security, Secure API Integration, IBM watsonx.ai, IBM Cloud / OpenShift, AWS Bedrock, AWS SageMaker, AWS S3, AWS Glue, Amazon Athena, Azure OpenAI, Azure AI Foundry, Azure AI Search, Azure Document Intelligence, Azure Machine Learning, Azure Container Apps, Azure API Management, Google Vertex AI, Vector Databases (Milvus, Pinecone, FAISS), Python, FastAPI, Docker, Kubernetes, Redis, OpenTelemetry, Git, MLOps, CI/CD</div><div class="sk"><b>Data Science, ML &amp; Analytics:</b> Machine Learning, Deep Learning, Statistical Modeling, Time Series Forecasting, Predictive Analytics, XGBoost, Feature Engineering, A/B Testing, Pandas, NumPy, Scikit-learn, PyTorch, TensorFlow, Keras, Streamlit, Power BI, Tableau</div></div>
+</div></body></html>
