@@ -21,7 +21,8 @@ h1{font-size:1.4rem;color:var(--ac);margin:14px 0}
 #vp{flex:1 1 100%;display:flex;flex-wrap:wrap;gap:8px;align-items:center;border-top:1px solid var(--ln);padding-top:8px;font-size:.85rem}#vp[hidden]{display:none}#vp select{max-width:190px;font-size:.8rem;border-radius:10px}#vi{flex:1 1 100%;color:var(--am)}
 button:focus-visible,select:focus-visible{outline:2px solid var(--am);outline-offset:2px}#nt i{height:6px!important;border-radius:3px}
 @media(max-width:560px){main{padding-bottom:210px}#pl{gap:6px;padding:8px}#nt{order:-1;flex:1 1 100%}#pl button{padding:6px 9px;font-size:.78rem}#av{display:none}}
-</style></head><body>
+.sy{margin:0 0 14px}.sy summary{cursor:pointer;font-weight:700;font-size:1.05rem;padding:8px 0;color:var(--ac)}.sy summary em{font-weight:400;font-size:.8rem;color:var(--am);margin-left:6px}.sy label{cursor:pointer;display:flex;gap:8px;align-items:flex-start}.sy input{margin-top:4px;accent-color:var(--ac);width:18px;height:18px;flex:none}.sy ul{margin:8px 0 0 26px;padding:0;color:var(--mu)}.sy li{margin:3px 0}.sy li.d1{margin-left:18px;list-style:circle}
+.cd p.a+p.a{margin-top:10px}</style></head><body>
 <nav id="ex"></nav><main><div class="sub" id="sc"></div><h1 id="h"></h1><div id="ls"></div></main>
 <div id="pl"><div id="av"><span class="av" id="aA" title="Anjali">A</span><span class="av" id="aS" title="Siya">S</span></div><button id="pv" title="Pichhla section">Prev Section</button><button id="tb" title="Pichhla topic">Prev Topic</button><button class="p" id="pp">Play</button><button id="tn" title="Agla topic">Next Topic</button><button id="nx" title="Agla section">Next Section</button><div id="nt"><span id="nm"></span><i><b id="pg"></b></i></div><select id="sp" aria-label="Speed"><option value="0.7">0.7x</option><option value="0.85">0.85x</option><option value="1" selected>1x</option><option value="1.2">1.2x</option><option value="1.4">1.4x</option><option value="1.6">1.6x</option></select></div>
 <script>
@@ -678,5 +679,368 @@ if(ST.rate){P.rate=ST.rate;$("#sp").value=String(ST.rate)}
 const _sr=$("#sp").onchange;$("#sp").onchange=e=>{_sr(e);sv()};
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&P.on)wl(true)});
 window.addEventListener("pagehide",()=>{try{syn.cancel()}catch(e){}});
+
+/* ---- Syllabus inside each exam tab ---- */
+let SY=0,DN={};try{DN=JSON.parse(localStorage.getItem("ibmsyl")||"{}")}catch(e){}
+const SYL=`C1000-173 CP4D V4.7 Architect
+#Plan for a Cloud Pak for Data Implementation
+=1.1 Determine the services to be implemented
+-Cloud Pak Foundational services; Control Plane & Services
+-Cloud Pak deployment options; Common Core services
+-Services by function: AI, Analytics, Dashboard, Data Governance, Data Sources, Developer Tools, Industry Solutions
+=1.2 Understand sizing of a cluster (worker nodes, storage, etc)
+-Sizing components: hardware, software and storage
+-Types of persistent storage and benefits of each
+-Effects of scaling up/down: Watson Assistant, Watson Discovery, Match 360
+-When to add nodes
+-OpenShift deployment differences: Hyperscalers, On-premises, Managed
+=1.3 Plan for Backup and Restore
+-Backup and restore strategy
+-Services that support backup and restore
+-Offline vs online backups
+-Supported storage types for backup and restore
+=1.4 Plan for High Availability and Disaster Recovery
+-High Availability; Disaster Recovery and how to plan for it
+-Storage requirements to achieve HA
+-Metro-DR vs Regional-DR
+-Continuous Availability
+-How CP4D uses OpenShift for service availability
+-RTO (Recovery Time Objective) and RPO (Recovery Point Objective)
+=1.5 Determine multi-tenancy requirements
+-Benefits/use cases and considerations for multi-tenancy
+-Multi-tenancy with multiple instances vs within a single instance of CP4D
+-Which services support multi-tenancy
+-Projects, namespaces and tethered projects; how to tether projects to the control plane
+-Planning an environment for multiple Cloud Pak deployments
+=1.6 Assess migration requirements
+-Migrating data from legacy systems
+-How to verify a successful migration
+-Setup tasks before performing a migration
+=1.7 Understand storage requirements
+-Supported storage options; platform; storage comparison; storage classes
+--Storage classes of Watson Assistant, Watson Discovery, Watson OpenScale, Match 360, DataStage
+-Online/offline storage options
+-Encryption of data at rest
+-Network and I/O requirements; resource requirements
+=1.8 Consider the advantages of SaaS vs non-SaaS
+-Platform differences SaaS vs on-premises
+--Software, hardware, installation; compute resources for workloads
+--Pay for usage vs size for max; security, compliance, isolation
+--Available services/features; user management; upgrades; implementation time; support
+-Common features across the services; feature differences in the services
+=1.9 Decide between Managed OpenShift and Self-managed OpenShift
+-Benefits of managed vs self-managed OpenShift
+-Location offerings: On-prem, IBM Cloud, AWS, Microsoft Azure, Google Cloud Platform
+-Automated vs manual deployment; automated vs manual upgrades
+=1.10 Architect for a multi-cloud data integration
+-Services for multi-cloud integration: type of data; format and schema; where data resides; data profile, quality, business vocabulary; usage information (read, write, relationships)
+-Integrating multiple sources: secure gateway, private link, encryption of data in flight, authentication
+-Share the data: services, what you can do, when each is best
+-Automate the data lifecycle: services, what you can do, when each is best
+=1.11 Plan for auditing, logging, and monitoring during implementation
+-Auditing tools: Splunk, QRadar, Memzo, zen-audit
+-Components and information gathered from platform monitoring
+-Types of logs available in CP4D
+-Shipping logs to 3rd party systems: CloudWatch, CloudTrail, OpenShift logging
+#Security Requirements
+=2.1 Certificate management
+-Certificate authority vs certificate
+-Why a custom TLS certificate over a self-signed one
+-Passthrough vs re-encrypt routes and their relation to certificates
+-Impact of manual certificate rotation on platform administrators
+=2.2 Identity management, access and authorization
+-LDAP integration by CP4D vs by Cloud Pak foundational service
+-External LDAP server types supported by foundational services
+-Predefined roles in CP4D; roles vs user groups
+=2.3 Auditing and audit integration
+-Auditing in CP4D 4.7; SIEM systems; CADF audit records
+-SIEM compatibility; how audit logs are exported
+=2.4 Asset interchange security
+-Project-level default Git integration; services without Git support (e.g. DataStage)
+-Custom git access keys and optional custom encryption keys
+-cpd-cli asset export/import and security features; cpd-cli profile requirement
+=2.5 API/automation requirements
+-Platform vs instance api keys
+-Categories of CP4D APIs
+-Bearer token vs apikey vs ZenApiKeys
+-Monitoring and alerting for API implementation
+=2.6 Multi-cloud security requirements
+-DataStage multi-cloud connectivity; how connection credentials are stored (secrets, vaults)
+-Data Fabric in multi-cloud; supported data source types
+-Data virtualization in multi-cloud
+=2.7 Airgapped environment
+-External connectivity: Python packages, notebook runtimes, R libraries
+-External connectors: VPN, F5, certifications, routes
+-Container registry type and location; mirrors
+-Remote access: OpenShift Console, CP4D console, 3rd party tools, GitHub
+#Architect with AI services
+=3.1 Watson Assistant
+-Define it; business value; post installation
+-Instance limitations; managing security for data stores; voice interaction
+=3.2 Watson Discovery
+-Define it; business value; post installation; instance limitations
+=3.3 Watson Pipelines
+-Define it; business value; sharing pipelines with DataStage
+=3.4 Watson OpenScale
+-Define it; business value; types of models OpenScale can monitor
+=3.5 Match 360
+-Define it; business value
+#Architect with Analytic services
+=4.1 DataStage
+-Define it; business value; migrating DataStage; workload management
+=4.2 Data Refinery
+-Define it; business value; Data Refinery flow management
+=4.3 Db2 / Big SQL
+-Define it; business value; architecture
+-Developing database applications with Db2/Big SQL and REST interfaces
+#Architect with Data Governance services
+=5.1 Knowledge Catalog (previously Watson Knowledge Catalog)
+-Define it; business value
+-Architectural features: lineage, data quality, catalogs, hive repositories, governance artifacts
+=5.2 Data Privacy
+-Define it; business value
+=5.3 Knowledge Accelerators
+-Define it; business value; components
+#Architect with Data Source services
+=6.1 Data Replication
+-Reasons to use: real time changes, multi-site data distribution, minimize impact of outages
+-Benefits vs an ETL tool
+-Key features on CP4D: agentless, easy UI, platform connections, containerized for availability, integrated platform security
+=6.2 IBM Data Virtualization (previously Watson Query)
+-Benefits of virtualizing vs moving data; help with data privacy
+-Plan to expose REST based APIs; advantages of caching
+-Fit in a Data Fabric architecture; benefits of using Knowledge Catalog with it
+-Types of data: files, database tables, virtual views
+-How Data Virtualization is monitored and explored
+=6.3 watsonx.data
+-Benefits vs traditional data warehouse; how storage is managed
+-Ways to ingest data; Iceberg and Hive filetypes
+-Why multi-engine is a good architecture
+-watsonx.data federation vs IBM Data Virtualization
+=6.4 Db2 related services
+-Benefits of Db2 services
+-Plan to expose REST APIs: routes, authentication method, ACLs
+-When to use Db2 graph services; when to label nodes for Db2 workloads
+-MMP vs SMP
+-Monitoring Db2 and enabling users to query: plan for Data Management Console
+@@
+C1000-185 watsonx GenAI Engineer v1 Associate
+#Analyze and Design a Generative AI Solution|15
+=1.1 Five capabilities of GenAI models/LLMs
+-Summarization, Classification, Generation (code, translation), Extraction, Q&A
+-Case studies for each; impact across industries; future developments
+=1.2 Components in Gen AI patterns
+-Patterns: Mixture of experts (MoE), Variational Auto Encoders (VAE), Transformer based models, Reasoning models
+-Components (input processing, model training, output generation); real-world examples; diagrams
+=1.3 Limitations of GenAI/LLMs
+-Technical and ethical limitations; biased or incorrect outputs
+-Mitigation strategies; risks in sensitive or critical applications
+=1.4 Use cases and Gen AI application opportunities
+-Industry use cases; needs analysis; propose solutions; feasibility reports
+=1.5 Choose the appropriate model for a use case
+-Criteria: performance, efficiency, cost, ethics
+-Parameter size; chat vs instruct; IBM Granite models; billing classes
+=1.6 Optimal model architecture for a use case
+-Model architecture and its significance; components; match to use cases
+-Agentic architectures
+=1.7 Tools and techniques: AI agents, RAG, LangChain
+-RAG pattern: intro vs basic search; RAG with LangChain
+-AI agents
+=1.8 Security risks of LLMs, prompts and data
+-Input risks: data bias, data poisoning, data curation and downstream retraining, data privacy, prompt injection, prompt leaking
+-Output risks: output and decision bias, revealing confidential/personal info, toxic output, misinformation, harmful code generation
+-Security and privacy for foundation models; Guardian models
+#Prompt Engineering|16
+=2.1 Zero-shot vs few-shot prompting
+-Intro to zero-shot and few-shot; try a sample of each
+=2.2 Design prompts based on use case
+-Choose the right model; chat use case; translation use case
+=2.3 Generate prompt templates
+-Intro; evaluate; creating environment templates; deploying; tracking prompt templates
+=2.4 Best model parameters for each prompt
+-Decoding: greedy vs sampling; random seed; repetition penalty
+-Stopping criteria; stop sequences; minimum and maximum tokens
+=2.5 Benefits of prompt variables
+-What a prompt variable is; which static text to replace; value of reusable prompts
+=2.6 Benefits of Prompt Lab
+-Prompt editing options: Chat, Structured, Freeform
+-Build reusable prompts; example input prompts and their use
+=2.7 Controlling model parameters
+-Decoding at a high level; sampling parameters: Temperature, Top K, Top P, Random Seed, Repetition penalty
+-Stopping criteria: stop sequences, min/max tokens, model generation time limit
+=2.8 Model risks
+-Hallucinations: causes and avoidance techniques
+-Personal information: identify, exclude, PII filter
+-Hate speech, abuse, profanity: reduction techniques, HAP filter
+-Bias: causes and reduction; risks of data bias and poisoning
+#Fine-tuning|31
+=3.1 Hard vs soft prompts
+-Designed by humans or AI; readability; explainability; how soft prompts are generated
+-Benefits/drawbacks of soft prompts: performance, simplicity, interpretability, explainability
+=3.2 Reduce the cost of using GenAI models
+-Manage token usage; detect inefficient prompt techniques; cost-effective templates
+-Parameters to cut cost: stop sequences, min/max token limits
+=3.3 Data elements for application usage
+-Add data to a watsonx.ai project for tuning; inspect and validate with Data Refinery
+=3.4 Model quantization techniques
+-Quantization in the context of LLMs; tradeoffs: reduced precision, reduced computational cost; techniques
+=3.5 LoRA
+-Low-Rank Adaptation for tuning LLMs
+=3.6 Prepare the dataset for training
+-Taxonomy tree based curation; synthetic data using InstructLab
+-LAB (Large-scale Alignment for chatBots) methodology
+=3.7 Customize LLMs with InstructLab
+-Components: taxonomy driven data curation, large scale synthetic data generation, iterative large scale alignment tuning (knowledge tuning, skill tuning)
+-InstructLab workflow
+=3.8 Generate synthetic data using the UI
+-Two options: leverage existing data, or create from your custom data schema
+-Import limits and size limits; anonymization of imported data
+-Mimicking algorithms: Kolmogorov-Smirnov and Anderson-Darling
+-Differential privacy: privacy budget, privacy leakage probability, random seed
+-Sizing requirements for the synthetic data generator
+#Retrieval-Augmented Generation (RAG)|17
+=4.1 Embeddings in the context of GenAI
+-Text embeddings; IBM embedding models; third party embedding models
+=4.2 Generate vector embeddings
+-Convert text to vectors; API prerequisites: credentials, project ID, deployment ID
+-Vector databases: purpose built vs vector extensions to popular databases
+=4.3 When to use a vector database
+-Concept of a retriever and its capabilities; use case driven selection
+-Retriever types: vector databases (embedded, static), Watson Discovery, GitHub code retrieval API, watsonx Discovery
+=4.4 Develop using libraries and tools
+-RAG pattern and implementation: LangChain + watsonx LLM; LangChain + Watson ML + ElasticSearch; LangChain + SingleStore; LlamaIndex
+-Chunking/text splitting; Agentic RAG; AutoRAG
+#Deployment|13
+=5.1 Plan a deployment based on client needs
+-Deployment lifecycle of a prompt template; manage prompt template changes
+-Roles in deploying AI assets
+-AI Governance: model performance, evaluate inferences, explain outcomes
+=5.2 Deploy AI assets
+-Deployment space benefits: govern lifecycle (dev/evaluation/production), separate endpoints
+-Benefits of deploying a prompt template; changes to application with a deployment space
+=5.3 Deploy a custom model
+-Requirements of watsonx and foundation model; application access to a custom model
+=5.4 High-level architecture for deployment options
+-Version using deployment spaces; application changes on prompt version change
+-Test new prompt template version; model gateway
+=5.5 Plan deployment of prompts for versioning
+-Managed SaaS vs software; choices by pattern: RAG, Summarization, Q&A
+-Corpus repository: AI pipelines to update, manage data, adjust text chunk size
+-Endpoint security and stability; code generation within Prompt Lab
+#watsonx - Integration and Model Orchestration|8
+=6.1 Integrate watsonx.ai with other services
+-Watson Assistant, Watson Discovery, watsonx.governance; integration points and data exchange
+-Configure via UI or APIs; SDKs and LangChain; API keys; send/receive with SDK; error handling
+=6.2 Orchestrate AI workflows
+-Break down complex tasks; design workflows with orchestration tools; LangChain chains
+-Scheduling, dependency management, retries, conditional branches
+-Monitor and troubleshoot: logs, bottlenecks, parallelizing; Agentic RAG
+=6.3 Real-world integration scenarios
+-Design architecture and data flow; implement with watsonx components; write integration code
+-Test in dev, deploy to staging/production, end-to-end testing, monitoring
+-Model Context Protocol
+=6.4 Develop LLM applications with LangChain
+-Core concepts: chains, agents, tools, memory; modularity, reusability, extensibility
+-Create and customize chains (LLM + prompt template + external API tool)
+-Design LangChain agents for tasks such as Q&A or summaries`.split("@@").map(x=>{const L=x.trim().split("\n"),e={n:L[0],secs:[]};L.slice(1).forEach(l=>{const c=l[0],t=l.slice(1);if(c=="#"){const p=t.split("|");e.secs.push({t:p[0],w:p[1],u:[]})}else if(c=="=")e.secs.at(-1).u.push({t,b:[]});else if(c=="-"){const u=e.secs.at(-1).u.at(-1);u.b.push(t[0]=="-"?[t.slice(1),1]:[t,0])}});return e});
+function prog(){let a=0,d=0;SYL[E].secs.forEach((s,si)=>s.u.forEach((u,ui)=>{a++;if(DN[E+"-"+si+"-"+ui])d++}));$("#h").textContent=D[E].n+" · Syllabus ("+d+"/"+a+" topics done)"}
+function syl(){$("#ls").innerHTML=SYL[E].secs.map((s,si)=>`<details class="sy" open><summary>Section ${si+1}: ${s.t}${s.w?` <em>~${s.w}% of exam</em>`:""}</summary>`+s.u.map((u,ui)=>{const k=E+"-"+si+"-"+ui;return `<div class="cd"><label><input type="checkbox" data-k="${k}" ${DN[k]?"checked":""}> <b>${u.t}</b></label><ul>${u.b.map(b=>`<li class="d${b[1]}">${b[0]}</li>`).join("")}</ul></div>`}).join("")+"</details>").join("");prog()}
+const _sh=show;show=function(){_sh();$("#sc").insertAdjacentHTML("beforeend",`<button data-sy="1" class="${SY?"on":""}">Syllabus</button>`);if(SY){document.querySelectorAll("#sc button[data-s]").forEach(b=>b.classList.remove("on"));document.body.classList.remove("bs");syl()}};
+$("#ex").addEventListener("click",e=>{if(e.target.closest("button"))SY=0},true);
+$("#sc").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.sy){e.stopImmediatePropagation();e.stopPropagation();try{stop()}catch(x){}SY=1;show()}else SY=0},true);
+$("#pp").addEventListener("click",()=>{if(SY){SY=0;show()}},true);
+$("#ls").addEventListener("change",e=>{const k=e.target.dataset&&e.target.dataset.k;if(!SY||!k)return;DN[k]=e.target.checked?1:0;try{localStorage.setItem("ibmsyl",JSON.stringify(DN))}catch(x){}prog()});
+show();
+
+/* ---- Bhaiya ki Class: connected all-in-one lesson ---- */
+const CL=[[
+["Shuruaat: kahani kaise chalegi",
+"Dekh chhote, main tujhe ek kahani se poora syllabus samjhaunga. Cloud Pak for Data ek bada smart shehar hai. Zameen hai OpenShift. Uspar bijli paani sadak hain, yaani foundational services. Shehar ka prabandhan karne wala daftar hai control plane. Uske baad mohalle hain: AI, Analytics, Governance aur Data Sources. Shehar basane se pehle plan hota hai, phir taale lagte hain, phir log aate hain. Isi order mein chalenge. Har chapter mein teen cheezein dekhna: ye kya hai, kyun chahiye, aur exam mein kahan phasa sakte hain. Ek baat yaad rakhna, ye architect exam hai. Yahan sawal 'kaise click karun' ka nahi, balki 'kaun sa option kab sahi' ka hota hai."],
+["1.1 Services chunna: foundation se upar tak",
+"Sabse neeche foundational services hain. Isme identity aur access (IAM), licensing, certificate manager aur operators ka lifecycle sambhalne wale components aate hain. Inhe shehar ki bijli paani samajh: dikhta nahi, par bina iske kuch nahi chalta. Uske upar control plane hai, jise zen kehte hain. Ye common UI, users aur roles, platform connections, service instances aur APIs deta hai. Ek hi darwaza, ek hi login, sab services ke liye.\nDeployment options mein CP4D OpenShift par chalta hai, chahe on-prem ho, cloud par ho ya managed OpenShift par. Common core services wo shared kaam hain jo kai services mil kar use karti hain, jaise projects, catalogs, connections aur jobs. Isse har service ko apna alag system nahi banana padta.\nServices ko kaam ke hisab se yaad rakh: AI, Analytics, Dashboard, Data Governance, Data Sources, Developer Tools aur Industry Solutions. Exam trap: sawal pooch sakta hai 'is requirement ke liye kaun si category'. Pehle category pehchano, phir service."],
+["1.2 Sizing: shehar kitna bada banayein",
+"Sizing ka matlab hai pehle se tay karna ki kitni worker nodes, kitna CPU, kitni memory aur kitna storage chahiye. Hardware ke saath software bhi gino, kyunki har service apne pods ke liye CPU aur memory maangti hai. Ek service ke pods ko cluster mein jagah milni chahiye, warna pod pending rehta hai. Wahi sabse bada sanket hai ki nayi nodes add karni hain.\nPersistent storage ke kai type hain: file storage jaise NFS ya ODF ki file, block storage, aur object storage. Har ek ke fayde alag hain. NFS saral hai par performance aur seemayein hoti hain. Block storage tez hota hai aur database jaise kaam ke liye achha hai. Har service apni pasand ka storage class maangti hai.\nScaling ka asar: Watson Assistant, Watson Discovery aur Match 360 ko bada karoge to replicas aur pods badhte hain, isliye CPU, memory aur storage sab badhta hai. Chhota karoge to resource bachta hai par capacity ghatti hai.\nOpenShift teen jagah milta hai: hyperscalers par jaise AWS, Azure aur Google Cloud, on-premises apne data center mein, ya managed service ke roop mein jahan provider cluster sambhalta hai. Exam trap: managed ka matlab control plane aur upgrade ki zimmedari provider ki."],
+["1.3 Backup aur Restore",
+"Backup ka sawal hai: agar kuch bigde to hum wapas kaise aayein. Strategy mein pehle tay karte ho kya backup lena hai: cluster ka configuration, namespaces, aur sabse zaroori, persistent data. Sab services backup support nahi karti, aur jo karti hain wo alag tareeke se. Isliye hamesha dekho ki tumhari service backup aur restore support karti hai ya nahi.\nOffline aur online ka farak yaad rakh. Offline backup mein service ko rok kar ya quiesce karke backup lete hain. Data consistent rehta hai, par downtime hota hai. Online backup mein service chalti rehti hai, downtime nahi hota, par design thoda complex hota hai.\nBackup kahan rakhoge, ye bhi sawal hai. Supported storage mein object storage aur snapshot capable storage aate hain. Exam trap: agar sawal mein likha ho 'koi downtime nahi chalega', to online backup. Agar 'sabse zyada consistency', to offline."],
+["1.4 High Availability aur Disaster Recovery",
+"Dono ko mat milao. High Availability matlab ek node ya pod girne par bhi service chalti rahe. Iske liye replicas, kai nodes aur kai zones chahiye, aur storage aisa ho jo nodes ke beech data bacha sake. OpenShift yahan kaam aata hai: pod gir jaye to wo use dobara chala deta hai, health checks karta hai aur pods ko doosri node par bhej deta hai. Yahi hai 'CP4D OpenShift se availability kaise paata hai'.\nDisaster Recovery matlab poori site gayab ho jaye to doosri site se kaam chale. Isliye second site, data ki copy aur ek recovery plan chahiye.\nMetro-DR aur Regional-DR ka farak: Metro-DR mein dono sites paas hoti hain, latency kam hoti hai aur copy lagbhag synchronous hoti hai, isliye data loss bahut kam ya zero. Regional-DR mein sites door hoti hain, copy asynchronous hoti hai, isliye thoda data kho sakta hai.\nRTO matlab wapas chalu hone mein kitna time lagega. RPO matlab kitne purane data tak wapas jaoge, yaani kitna data kho sakta hai. Continuous Availability mein dono sites ek saath active rehti hain, isliye lagbhag koi interruption nahi. Exam trap: RTO time hai, RPO data hai."],
+["1.5 Multi-tenancy",
+"Multi-tenancy matlab ek hi shehar mein kai tenant, jaise alag alag teams ya business units. Fayde: infrastructure ka kharcha baantna, har team ka isolation, aur alag access. Dhyan dena padta hai resource sharing, security isolation aur upgrade ke time par.\nDo raste hain. Pehla: multiple instances of CP4D, har tenant ke liye alag namespace mein apna poora instance. Isolation sabse zyada, par zyada resource. Doosra: ek hi instance ke andar kai projects, jisme kai services alag namespaces mein deploy karke control plane se tether kiye jaate hain. Tethered project ka matlab ek namespace jo kisi control plane se jud kar uski services chalata hai.\nSabhi services multi-tenancy ke liye supported nahi hain, isliye service ki support list dekhni hoti hai. Exam trap: namespace aur project OpenShift ke andar lagbhag ek hi cheez hain, aur tether wala shabd control plane se jodne ke liye hai. Ek environment mein kai Cloud Pak chalane ke liye resource aur namespaces ki planning pehle karo."],
+["1.6 aur 1.7 Migration aur Storage",
+"Migration mein purane legacy system se data CP4D mein laate hain. Pehle setup tasks: network connectivity, access aur target ki tayyari. Phir migrate karo. Phir verify karo ki record counts, schema aur results sahi hain. Tab hi purana system band karo.\nStorage ke bare mein: sabse pehle supported storage options dekho, platform ke hisab se. Phir comparison: performance, cost, aur features jaise snapshot aur encryption. Phir storage classes: Watson Assistant, Discovery, OpenScale, Match 360 aur DataStage sab ki apni pasand hoti hai, jaise kuch ko block storage chahiye aur kuch ko shared file storage. Isliye har service ki requirement alag padhni padti hai.\nOnline aur offline storage options ka matlab hai ki kya storage chalte hue snapshot ya backup de sakta hai. Encryption of data at rest ka matlab storage par rakha data encrypt hona chahiye. Network aur I/O requirements: kai services ko tez disk aur achhi bandwidth chahiye. Resource requirements ko sizing se jodo. Exam trap: galat storage class chuna to pods chalte hi nahi ya slow ho jaate hain."],
+["1.8 aur 1.9 SaaS vs non-SaaS, Managed vs Self-managed",
+"SaaS matlab provider sab sambhalta hai. Software, hardware aur installation provider ka. Tum use ke hisab se paisa dete ho, to chhote ya badalte kaam ke liye achha hai. Compute elastic hota hai. Upgrades khud ho jaate hain, implementation jaldi hoti hai, aur support provider deta hai. Par services ya features aur isolation par seemayein ho sakti hain, aur sab services SaaS mein nahi hoti.\nNon-SaaS yaani on-premises ya apne cloud account mein: tum install karte ho, upgrade karte ho, aur maximum load ke hisab se size karte ho, isliye shuruaati kharcha zyada. Badle mein control, compliance aur isolation zyada, aur user management apne haath mein.\nManaged vs self-managed OpenShift mein bhi yahi logic hai. Managed mein upgrade aur operations provider ka, jaldi shuru, par kam control. Self-managed mein poora control. Locations: on-prem, IBM Cloud, AWS, Azure, Google Cloud. Deployment automated ho sakta hai, jaldi aur repeatable, ya manual, jisme zyada control. Upgrades bhi automated ya manual ho sakte hain. Exam trap: 'kam operational kaam chahiye' to managed ya SaaS."],
+["1.10 aur 1.11 Multi-cloud integration aur Monitoring",
+"Multi-cloud integration mein pehle data ko samjho: kis type ka hai, kis format aur schema mein hai, kahan rakha hai, uski profile aur quality kaisi hai, business vocabulary kya hai, aur use kaun padhta ya likhta hai. Isi se service tay hoti hai. Phir connectivity: secure gateway ya private link se private raasta, encryption of data in flight, aur authentication. Data share karne ke liye catalog aur virtualization jaisi services hoti hain, aur data lifecycle automate karne ke liye pipelines aur integration tools.\nAb monitoring. Auditing tools mein Splunk aur QRadar SIEM hain, aur platform ka apna audit zen-audit hai. Syllabus mein Memzo bhi likha hai. Platform monitoring se CPU, memory, pods aur events ki jaankari milti hai. CP4D mein alag types ke logs hote hain: pod ke logs, audit logs aur OpenShift ke logs. Logs ko third party mein bhejna ho to AWS CloudWatch, CloudTrail ya OpenShift logging use hota hai. Exam trap: kaun sa tool kis kaam ka, jaise CloudTrail API activity ke liye aur CloudWatch metrics aur logs ke liye."],
+["2.1 Certificates",
+"Certificate ek digital pehchaan patra hai, aur certificate authority wo sanstha hai jo us par sign karke bharosa deti hai. Dono alag cheezein hain. Exam trap: CA certificate nahi hai, balki certificate ka jaari karne wala hai.\nSelf-signed certificate ko khud ne sign kiya hota hai, isliye browser bharosa nahi karta aur warning aati hai. Company ka custom TLS certificate trusted CA se aata hai, isliye warning nahi aati aur security policy puri hoti hai.\nRoutes mein do tareeke: passthrough aur re-encrypt. Passthrough mein router encrypted traffic ko bina kholay seedha pod tak bhej deta hai, to certificate pod ka hota hai. Re-encrypt mein router connection khud khol kar apne certificate se client ko jawab deta hai, aur phir naye connection se pod tak dobara encrypt karke bhejta hai. Isliye do certificates ka sawal aata hai.\nCertificates ki expiry hoti hai. Agar rotation manual hai to admin ko yaad rakhna padta hai aur downtime ka risk hai. Isliye security design mein rotation ka plan pehle se hona chahiye."],
+["2.2 aur 2.3 Identity, Roles aur Auditing",
+"Identity ke liye LDAP integration do tareeke se hota hai: CP4D ke apne control plane se, ya Cloud Pak foundational service se. Foundational service wala zyada flexible hai aur kai identity sources ko sambhalta hai. Exact LDAP server types ki list docs mein dekh lena.\nRoles aur user groups: role matlab permissions ka set, jaise admin, data engineer. User group matlab users ka samuh, jise ek ya zyada roles diye jaate hain. Predefined roles CP4D ke saath aate hain. Exam trap: permission role se aati hai, group sirf logon ko ikattha karta hai.\nAuditing matlab record karna ki kisne, kab, kya kiya. 4.7 mein ye audit records generate hote hain. CADF Cloud Auditing Data Federation ka short form hai, aur ye audit events ka ek standard format hai, jise DMTF ne banaya. SIEM, yaani Security Information and Event Management, wo system hai jo alag jagah ke logs ikattha karke security threats dhundta hai, jaise Splunk aur QRadar. Audit logs ko SIEM mein export kiya jata hai, isliye compatibility check karte hain."],
+["2.4 aur 2.5 Asset interchange aur APIs",
+"Asset interchange matlab projects ke assets ko ek jagah se doosri jagah le jaana. Project level par Git integration default tareeke se milta hai, jisse notebooks aur assets ko version control mein rakha ja sakta hai. Par sab services Git support nahi karti, jaise DataStage. Git se jodne ke liye custom git access keys ban sakti hain, aur chaho to custom encryption keys bhi use ho sakti hain.\ncpd-cli ka asset export aur import assets ko file ki tarah nikalta aur daalta hai. Isme security features hain, aur ek cpd-cli profile zaroori hoti hai, jisme tumhari pehchaan aur connection ki details rehti hain.\nAb APIs. Platform api key aur instance api key alag hoti hain: platform wali poori platform ke liye, instance wali kisi service instance ke liye. CP4D ke APIs ki kai categories hoti hain. Bearer token ek chhote samay ke liye valid token hota hai, jo login karke milta hai. API key lambe samay ke liye hoti hai. ZenApiKey ek header format hai jisme username aur api key ko encode karke bhejte hain. APIs ki monitoring aur alerting bhi plan karni hoti hai, taaki galat use pakda jaye."],
+["2.6 aur 2.7 Multi-cloud security aur Airgapped",
+"Multi-cloud mein DataStage alag alag cloud ke data sources se judta hai. Connection ke credentials kahan rakhe jaayein, iske options hain: platform connection ke andar, ya secrets aur vaults mein. Vault sabse surakshit tareeka hai kyunki password code ya config mein nahi dikhta. Data Fabric alag jagah ke data ko ek hi shasan ke neeche jodta hai, aur data virtualization multi-cloud mein data ko hilaye bina query karne deta hai. Supported data sources ki list dekhni chahiye.\nAirgapped environment matlab internet nahi. Isliye jo cheezein normally internet se aati hain, wo andar lani padti hain: Python packages, notebook runtimes aur R libraries ke liye internal mirror. Container images ke liye private registry aur mirrors chahiye, kyunki cluster images internet se nahi kheench sakta.\nExternal connectors ke liye VPN, F5 load balancer, certificates aur routes pehle se tay hone chahiye. Remote access mein OpenShift console, CP4D console, third party tools aur GitHub tak kaise pahunchoge, ye plan karna padta hai. Exam trap: airgapped mein 'pip install' seedha kaam nahi karta."],
+["3 Watson Assistant, Discovery, Pipelines, OpenScale, Match 360",
+"Watson Assistant chatbot aur virtual agent banata hai. Business value: customer ke sawaal jaldi aur 24 ghante, aur agents ka kaam kam. Install ke baad post installation steps hote hain, aur ek cluster mein instances ki limits hoti hain. Data stores ki security sambhalni padti hai, aur voice interaction se phone par bhi baat ho sakti hai.\nWatson Discovery documents ko index karke natural language mein search deta hai. Value: bade documents mein se jawab jaldi milna. Iski bhi instances ki limits hoti hain.\nWatson Pipelines machine learning ke kaam ko step by step flow mein jodta hai, jisse repeat aur automate ho sake. DataStage ke saath pipelines share ho sakti hain, jisse data integration aur ML ek flow mein aate hain.\nWatson OpenScale deployed AI models ko monitor karta hai: fairness, accuracy, drift aur explainability. Ye kai type ke models ko dekh sakta hai. Value: bharosemand aur compliant AI.\nMatch 360 alag systems ke records ko jodkar ek entity, jaise ek customer, ki ek tasveer banata hai. Value: duplicate hatana aur ek sachchi tasveer."],
+["4 DataStage, Data Refinery, Db2 aur Big SQL",
+"DataStage data integration tool hai: data nikalo, badlo aur load karo. Iska parallel engine bade data par tez chalta hai. Value: bade, complex data pipelines banana. Migration ka matlab purane DataStage jobs ko naye par laana. Workload management ka matlab ye tay karna ki kitne jobs ek saath chalein aur kis ko kitna resource mile, taaki ek bhaari job baaki ko na roke.\nData Refinery ek visual tool hai jisse bina code ke data clean aur shape karte ho, jaise column hatana, filter, aur badalna. Aap ek flow banate ho, jo baar baar chal sakta hai, aur flows ko manage aur schedule kar sakte ho.\nDb2 ek relational database hai. Big SQL SQL ko bade, alag jagah ke data par chalane ke liye hai. Architecture mein engine, storage aur nodes aate hain, jinhe sizing se jodte hain. Applications Db2 se REST interfaces se bhi baat kar sakti hain. Exam trap: Data Refinery data tayyar karne ke liye, DataStage bade pipelines ke liye."],
+["5 Governance: Knowledge Catalog, Privacy, Accelerators",
+"Knowledge Catalog data ki library hai. Isme catalogs mein data assets rakhe jaate hain, aur governance artifacts hote hain jaise business terms, categories aur policies. Lineage batati hai ki data kahan se aaya, kahan badla aur kahan gaya. Data quality se pata chalta hai ki data bharosemand hai ya nahi. Hive repositories bhi syllabus mein listed hain, unka exact kaam docs mein dekh lena. Value: log sahi data dhundte hain aur use bharosa karte hain.\nData Privacy sensitive data ko protect karta hai. Rules ke hisab se data mask ya redact hota hai, isliye har user ko apne adhikar ke hisab se hi dikhta hai. Value: privacy niyam, jaise personal data ke kanoon, poore karna.\nKnowledge Accelerators tayyar business vocabulary aur industry content hote hain, jaise terms, categories aur data classes. Components mein terms, categories aur related artifacts aate hain. Value: governance shuru karne mein mahine nahi lagte."],
+["6.1 aur 6.2 Data Replication aur Data Virtualization",
+"Data Replication source mein hone wale badlavon ko lagbhag real time mein target tak pahunchata hai. Kab: jab turant badlav chahiye, jab kai sites mein data baantna ho, aur jab outage ka asar kam rakhna ho. ETL ke saath farak: ETL batch mein chalta hai, replication lagatar. CP4D par iske features: agentless, saral UI, platform connections, containerized hone se availability, aur platform ki security ke saath integration.\nData Virtualization data ko hilaye bina query karne deta hai. Fayda: copy nahi, to data purana nahi hota aur kam storage lagta hai. Privacy mein madad karta hai kyunki policies lagti hain. REST APIs expose ho sakte hain. Caching se queries tez hoti hain. Ye Data Fabric ka hissa hai, aur Knowledge Catalog ke saath milkar data dhundna aur govern karna aasan hota hai. Ye files, database tables aur virtual views ko virtualize kar sakta hai. Monitoring aur exploration platform ke tools se hoti hai. Exam trap: move karna hai ya sirf query, ye sawal pehle poochho."],
+["6.3 aur 6.4 watsonx.data aur Db2 services",
+"watsonx.data ek lakehouse hai: data lake ka sasta storage aur warehouse ki query power. Traditional warehouse se farak: storage alag, engines alag, to dono apni apni raftaar se badhte hain. Storage object buckets mein hoti hai, aur tables Iceberg ya Hive formats mein rehti hain. Data laane ke kai raaste hain: ingestion jobs aur SQL. Multi-engine ka fayda: kaam ke hisab se engine, jaise SQL ke liye ek, Spark ke liye doosra, ek hi data par. Federation alag jagah ke data ko query karta hai, par watsonx.data ka kendra apni open formats wali storage hai, jabki Data Virtualization ka kendra alag sources ko ek virtual layer mein dikhana hai.\nDb2 services: REST APIs expose karne ke liye routes, authentication method aur ACLs plan karo. Graph services tab jab relationships ka data ho. Workloads ke liye nodes ko label karte ho taaki Db2 pods sahi nodes par chalein. MMP mein data kai nodes mein baanta jata hai aur sab milkar query chalate hain, SMP mein ek hi machine ke andar kai CPU. Monitoring aur query ke liye Data Management Console plan karo."],
+["Samapti: poori kahani ek saath",
+"Ab poori kahani ek saath: zameen OpenShift, uske upar foundation aur control plane. Pehle plan: size, storage, backup, HA aur DR, tenants. Phir taale: certificates, identity, audit, APIs, airgap. Phir log: AI services. Phir kaam: DataStage aur Data Refinery. Phir niyam: Knowledge Catalog aur Privacy. Aur data ke raaste: replication, virtualization aur watsonx.data. Exam mein agar tum har sawal par poochho 'ye shehar ke kaun se hisse ki baat hai', to jawab aasan ho jata hai. Ab Syllabus tab kholo aur ek ek topic tick karte jao."]
+],[
+["Shuruaat: intern ko sikhane ki kahani",
+"Dekh chhote, GenAI engineer ka kaam ek smart intern ko kaam sikhane jaisa hai. Pehle tay karo kaun sa intern, yaani model. Phir use sahi tarah bolo, yaani prompt. Phir use apni company ka kaam sikhao, yaani tuning. Phir use kitabein do, yaani RAG. Phir kaam par lagao, yaani deployment. Aur aakhir mein baaki systems se jodo, yaani integration. Chhe chapter hain, aur weightage yaad rakh: Design 15, Prompt Engineering 16, Fine-tuning 31, RAG 17, Deployment 13, Integration 8 percent. Sabse bhaari Fine-tuning hai, to uspar sabse zyada dhyan dena. Har topic mein dekhna: ye kya hai, kyun, aur exam mein kahan phasa sakte hain."],
+["1.1 aur 1.2 Capabilities aur Patterns",
+"LLM ki paanch capabilities: summarization, classification, generation, extraction aur Q&A. Summarization lambe text ko chhota karna. Classification text ko category dena, jaise email spam hai ya nahi. Generation naya text banana, jisme code aur translation bhi aate hain. Extraction text mein se kaam ki cheez nikalna, jaise naam, taareekh ya amount. Q&A sawal ka jawab dena. Har ek ke liye ek example socho, kyunki exam example se poochhta hai.\nPatterns: transformer based models aaj ke zyada tar LLMs ki neev hain, jo attention se text ke shabdon ke rishte samajhte hain. Mixture of experts mein model ke kai chhote experts hote hain aur ek router har input par sirf kuch ko chalata hai, isliye bada model bhi tez aur sasta chalta hai. Variational auto encoders data ko chhote roop mein compress karke naya data banate hain, aur images mein zyada common hain. Reasoning models jawab dene se pehle kadam ba kadam sochte hain, isliye mushkil sawalon mein behtar, par thode slow aur mehange. Components: input processing, model training aur output generation."],
+["1.3 aur 1.4 Limitations aur Use cases",
+"LLM ki limitations: hallucination, yaani aatmavishwas se galat jawab dena. Training data ki taareekh ke baad ki jaankari nahi hoti. Bias, kyunki training data mein bias hota hai. Context window ki seema hoti hai. Reasoning aur math mein galti ho sakti hai. Ethical risks mein privacy, copyright aur galat istemal aate hain. Mitigation: RAG se sahi context dena, guardrails aur filters lagana, human review rakhna, aur sahi prompt likhna. Sensitive jagah jaise health, finance aur legal mein risk zyada hai, isliye wahan human oversight zaroori hai.\nUse case dhundne ke liye pehle business problem samjho, phir dekho ki GenAI sach mein madad karta hai ya nahi. Needs analysis, solution ka proposal aur feasibility report: kya data hai, kitna kharcha hai, kya risk hai. Exam trap: har problem GenAI se hal nahi hoti. Kabhi simple rules ya search kaafi hota hai."],
+["1.5 Sahi model chunna",
+"Model chunne ke criteria: performance, efficiency, cost aur ethics. Parameter size: bada model aam taur par zyada capable, par zyada mehanga aur slow. Chhota model sasta aur tez, aur focused kaam ke liye kaafi ho sakta hai. Chat aur instruct ka farak: chat models baatcheet ke liye bane hain, jahan context yaad rakhna hota hai. Instruct models ek nirdesh ko follow karne ke liye bane hain, jaise summarize karo ya classify karo. IBM Granite IBM ke apne models ki family hai, jinhe enterprise use ke liye banaya gaya hai, aur open bhi hain. Billing classes ka matlab hai ki watsonx.ai mein models alag alag pricing classes mein aate hain, aur bada ya advanced model aam taur par mehngi class mein hota hai. Exact classes docs mein dekh lena.\nExam trap: 'sabse bada model' hamesha sahi jawab nahi hota. Agar use case simple hai aur cost zaroori hai, to chhota model behtar hai."],
+["1.6 aur 1.7 Architecture, RAG pattern, Agents, LangChain",
+"Model architecture matlab model ka dhancha: kitni layers, attention kaise, aur kaun sa pattern. Isse tay hota hai ki wo kya kar sakta hai aur kitna resource lega. Use case ke technical requirements ke hisab se architecture match karte hain. Agentic architectures mein model sirf jawab nahi deta, balki tools chala kar kaam karta hai: sochta hai, tool chalata hai, nateeja dekhta hai, phir aage badhta hai.\nRAG pattern ko basic search se milao. Basic search keyword se document dhundta hai aur insaan ko deta hai. RAG sawal ke liye relevant tukde dhundta hai, unhe prompt mein jodta hai, aur LLM un par jawab banata hai. Fayda: model ko apni company ke data ka pata chalta hai, aur hallucination kam hota hai. LangChain ek framework hai jo in sab steps ko chain ki tarah jodta hai: retriever, prompt template aur LLM. AI agents LangChain ke saath bhi banaye ja sakte hain, jahan agent decide karta hai ki kaun sa tool chalana hai."],
+["1.8 Security risks aur Guardian models",
+"Input ke risks: data bias, yaani training data mein pakshpaat. Data poisoning, yaani koi jaan boojh kar kharab data daal de. Data curation aur downstream retraining: kharab data se aage retrain karne par kharabi badhti hai. Data privacy: sensitive data model mein ya prompt mein chala jana. Prompt injection: koi prompt mein aisa nirdesh daal de jo model ke asli nirdesh ko ulat de. Prompt leaking: model apna secret system prompt bata de.\nOutput ke risks: output aur decision bias, confidential ya personal jaankari ka bahar aana, toxic output, galat jaankari phailana, aur harmful code banana.\nFoundation models ki security aur privacy ke liye data ko access control, encryption aur sahi tenancy ke saath rakhna padta hai. Guardian models, jaise IBM Granite Guardian, input aur output ko check karte hain: harmful ya risky content, hallucination jaise risks ko pakadte hain. Exam trap: prompt injection input ka risk hai, aur prompt leaking bhi input side ka risk maana gaya hai."],
+["2.1 aur 2.2 Zero-shot, Few-shot aur Prompt design",
+"Zero-shot prompt mein tum model ko bina koi example diye seedha kaam batate ho, jaise 'is review ko positive ya negative batao'. Few-shot mein kuch examples sath dete ho: 'review: achha, label: positive', aur phir naya review. Model pattern pakad leta hai aur kaam behtar hota hai, khaaskar jab format ya style chahiye. Few-shot mein zyada tokens lagte hain, isliye cost badhta hai.\nPrompt use case ke hisab se design hota hai. Pehle sahi model chuno. Chat use case mein model se baat karke dekho, yaani conversation. Translation mein ek bhasha se doosri mein, clear instruction aur example ke saath, behtar jawab milta hai. Prompt Lab mein tum ye sab try kar sakte ho. Tip: nirdesh saaf, chhote aur ek hi kaam ke hone chahiye. Exam trap: example dekar sikhana few-shot hai, naya model train karna nahi."],
+["2.3 aur 2.5 Prompt templates aur Variables",
+"Prompt template ek tayyar prompt hota hai jo baar baar use hota hai. Isko banao, evaluate karo ki kitna achha kaam kar raha hai, environment ke liye templates banao, deploy karo, aur track karo ki kaunsa version kahan chal raha hai. Tracking governance ke liye zaroori hai.\nPrompt variable ek khali jagah hai jahan har baar naya text aata hai, jaise {input} ya {document}. Static text wo hai jo har baar same rehta hai. Variable wahan lagao jahan har baar alag cheez jaati hai, aur nirdesh static rakho. Fayda: ek hi template baar baar use hota hai, test aasan hota hai, aur application mein variable bharkar prompt bheja ja sakta hai. Reusable prompts ka value: consistency, kam kaam aur saaf versioning."],
+["2.4 aur 2.7 Parameters aur Decoding",
+"Decoding ka matlab hai model ka agla shabd chunna. Greedy decoding mein har baar sabse sambhavit shabd chunta hai, isliye jawab hamesha same aata hai. Facts aur classification ke liye achha. Sampling decoding mein model sambhavit shabdon mein se random chunta hai, isliye jawab alag alag aate hain, jo creative kaam ke liye achha hai.\nSampling ke parameters: temperature randomness ko control karta hai. Kam temperature se jawab pakka aur doharaya jaane wala, zyada se alag aur creative. Top K sirf sabse sambhavit K shabdon mein se chunta hai. Top P sirf us group mein se chunta hai jiski probability ka jod P tak pahunche. Random seed se tum same randomness dobara la sakte ho, jisse results repeat hote hain. Repetition penalty bar bar dohrane wale shabdon par saza lagata hai.\nStopping criteria: stop sequences wo shabd hain jahan model ruk jaye. Minimum aur maximum tokens jawab ki lambai tay karte hain, aur generation time limit samay ki seema. Exam trap: greedy mein temperature aur top K ka asar nahi hota."],
+["2.6 Prompt Lab aur 2.8 Model risks",
+"Prompt Lab watsonx.ai ki wo jagah hai jahan prompts likhe aur try kiye jaate hain. Teen modes: chat mode baatcheet ke liye, structured mode mein tum instruction, examples aur input alag alag bharte ho, aur freeform mode mein bas ek khula text box. Tum yahan reusable prompts bana sakte ho aur sample inputs ke saath dekh sakte ho. Prompt Lab se code bhi generate hota hai.\nModel risks. Hallucination: model sahi dikhne wala galat jawab deta hai kyunki wo shabd predict karta hai, sach nahi jaanta. Bachne ke liye RAG, saaf prompt, kam temperature aur verification. Personal jaankari ke liye pehle pehchano ki kya sensitive hai, phir use hatao ya mask karo. PII filter yahi karta hai. Hate speech, abuse aur profanity ke liye HAP filter hai. Bias training data se aata hai, aur ise kam karne ke liye diverse data, testing aur monitoring chahiye. Data bias aur data poisoning par charcha bhi syllabus mein hai."],
+["3.1 aur 3.2 Hard prompts, Soft prompts, Cost",
+"Hard prompt wo hai jo insaan ya AI likhta hai, aur jo shabdon mein padha jaa sakta hai. Padhne mein aata hai, samajh mein aata hai, aur explain bhi kiya ja sakta hai. Soft prompt machine banati hai: ye model ke andar jaane wale numbers ka ek set hai jo training se seekha jata hai, insani shabd nahi. Isse model ka base nahi badalta, sirf ye chhote vector sikhaye jaate hain.\nSoft prompt ke fayde: performance achhi ho sakti hai, aur poora model train nahi karna padta. Nuksaan: interpretability aur explainability kam, kyunki tum padh kar nahi samajh sakte ye kya bol raha hai.\nCost kam karne ke liye: har prompt template aur model ke tokens gino. Lambe, dohraye hue ya bekaar prompts pehchano. Chhote, saaf templates banao. Stop sequences aur max tokens lagao taaki model zaroorat se lamba na bole. Exam trap: zyada few-shot examples zyada tokens, yaani zyada cost."],
+["3.3, 3.4 aur 3.5 Data, Quantization aur LoRA",
+"Tuning ke liye pehle data ko watsonx.ai project mein add karte hain, aur Data Refinery se check karte hain ki data saaf aur sahi format mein hai. Kharab data se kharab tuning hoti hai.\nQuantization ka matlab hai model ke numbers ki precision kam karna, jaise 16 bit se 8 ya 4 bit. Fayda: model chhota hota hai, memory aur compute kam lagta hai, aur inference sasta hota hai. Tradeoff: thodi accuracy ghat sakti hai. Techniques mein alag alag bit widths aur methods aate hain.\nLoRA, yaani Low-Rank Adaptation. Poore model ke saare weights train karna mehanga hai. LoRA mein original weights ko freeze kar dete hain aur sirf kuch chhote low-rank matrices train karte hain. Isse bahut kam memory aur samay lagta hai, aur adapter chhota hota hai. Isliye parameter efficient fine-tuning mein ye bahut common hai. Exam trap: LoRA mein original model badalta nahi, adapter judta hai."],
+["3.6 aur 3.7 Taxonomy, InstructLab aur LAB",
+"Model ko sikhane ke liye achha data chahiye, par achha data kam hota hai. Taxonomy tree based curation mein tum ek tree banate ho: knowledge aur skills ke topics, aur har topic ke thode seed examples. Taxonomy bata deti hai ki model ko kya sikhna hai.\nInstructLab ek tareeka hai jo isi taxonomy par chalta hai. Uski method ka naam LAB hai, Large-scale Alignment for chatBots. Components: taxonomy driven data curation, yaani tree se data tay karna. Large scale synthetic data generation: thode seed examples se ek teacher model bahut saara naya data banata hai, jisme quality check bhi hota hai. Phir iterative, large scale alignment tuning: model ko is data par baar baar tune karte hain. Isme knowledge tuning aur skill tuning dono aate hain. Knowledge tuning naye facts sikhata hai, skill tuning naye kaam karne ke tareeke.\nWorkflow: taxonomy mein contribution likho, synthetic data banao, model train karo, phir test karo. Exam trap: InstructLab mein poora data insaan nahi likhta, thode seed examples se synthetic data banta hai."],
+["3.8 Synthetic data UI",
+"Synthetic data wo nakli data hai jo asli jaisa dikhta hai, par asli logon ka nahi. Iska fayda: privacy bachti hai aur data kam ho to bhi training chal sakti hai. UI mein do options: apna existing data lekar uske jaisa data banana, ya apna custom data schema dekar usse banana. Existing data import karte waqt source aur size ki limits hoti hain. Imported data ko anonymize bhi kiya ja sakta hai.\nAsli data jaisa dikhane ke liye do algorithms mein se ek chunte ho: Kolmogorov-Smirnov aur Anderson-Darling. Ye do statistical tests hain jinse pata chalta hai ki nakli data ka distribution asli jaisa hai ya nahi.\nDifferential privacy ek guarantee hai ki ek insaan ka data nikalne ya daalne se result mein khaas fark nahi padta. Settings: privacy budget, yani kitna privacy loss allowed. Privacy leakage probability, yani leak ka maximum chance. Random seed se result repeat hota hai. Generator ke sizing requirements bhi dekhne padte hain."],
+["4.1 aur 4.2 Embeddings aur Vector databases",
+"Embedding ek text ko numbers ki list, yaani vector, mein badalta hai, jisme matlab chhipa hota hai. Milte julte matlab wale text ke vectors paas paas hote hain. Isi se semantic search hota hai, jo keyword nahi, matlab se dhundta hai. IBM ke apne embedding models hain, aur third party ke bhi, jaise open source models.\nText ko vector banane ke liye embedding API ko credentials chahiye, aur project ID, ya jahan deployment hai wahan ka ID. Phir vectors ko store karne ke liye vector database chahiye. Purpose built vector databases sirf vectors ke liye bane hain. Vector extensions popular databases mein vector search jodte hain, jaise relational database ya search engine mein, jo tab achha hai jab tumhara data pehle se wahin hai. Exam trap: embedding model jisse documents banaye, wahi sawal ke liye bhi use karna chahiye."],
+["4.3 aur 4.4 Retrievers aur Libraries",
+"Retriever wo hissa hai jo sawal ke liye sahi tukde dhundta hai. Retriever vector database ho sakta hai: embedded, yani application ke andar chalne wala chhota, ya static, yani pahle se banaya hua index. Retriever Watson Discovery bhi ho sakta hai, ya watsonx Discovery, ya GitHub code retrieval API jab code par sawal ho. Use case ke hisab se chunte hain: chhote data ke liye embedded, bade enterprise documents ke liye Discovery ya search engine.\nRAG ko libraries se banate hain. LangChain aur watsonx LLM sabse saral combination hai. LangChain, Watson ML aur Elasticsearch jab Elasticsearch retriever ho. LangChain aur SingleStore jab SingleStore vectors rakhe. LlamaIndex data ko index karne aur query karne ka alag framework hai. Chunking, yaani text splitting: bade document ko chhote tukdon mein todna, jisme chunk size aur overlap ka asar jawab ki quality par padta hai. Bahut chhote chunk mein context kam, bahut bade mein shor zyada. Agentic RAG mein agent tay karta hai ki kya dhundna hai. AutoRAG RAG ki settings ko khud optimize karne mein madad karta hai."],
+["5.1 aur 5.2 Deployment lifecycle aur AI assets",
+"Prompt template ka lifecycle: banao, test karo, evaluate karo, deploy karo, aur monitor karo. Application ko bina bar bar badle prompt badalne ke liye template ko application se alag rakhna chahiye. Alag roles hote hain: prompt engineer, developer, aur wo jo deploy ya govern karta hai. AI governance kyun: model ki performance dekhni hai, inferences evaluate karne hain, aur samajhna hai ki prompt se ye outcome kyun aaya, yaani explain.\nDeployment space ek alag jagah hai jahan assets deploy hote hain. Fayde: lifecycle ko govern kar sakte ho, yaani dev, evaluation aur production alag. Aur har deployment ka alag endpoint milta hai, jise application call karti hai. Prompt template deploy karne ke fayde: application ko seedha template ka endpoint dena, aur version badalne par application ka code nahi badalna. Jab deployment space mein change hota hai, to application ko bas naya endpoint ya version dikhana padta hai."],
+["5.3, 5.4 aur 5.5 Custom model, Versioning, Planning",
+"Custom model deploy karne ke liye watsonx aur foundation model ki requirements dekhni padti hain: supported architecture, hardware aur format. Deploy hone ke baad application us model ko endpoint se access karti hai.\nHigh level architecture mein versioning deployment spaces se hoti hai. Prompt version badalne par application ko kya badalna padega, ye pehle tay karo. Naye template ko pehle test space mein test karo, phir production mein lao. Model gateway ek aisa darwaza hai jo application ko kai models tak ek hi jagah se pahunchata hai, aur routing aur control deta hai.\nPlanning mein: managed SaaS ya software, kaun sa chunna hai, ye control aur kaam ke bojh par nirbhar hai. Deployment ke choices pattern par: RAG, summarization ya Q&A. Corpus ke liye pipelines se repository ko update karte rehna, data manage karna, aur text chunk size adjust karna. Endpoint ki security aur stability dekhni hai. Prompt Lab se code bhi generate hota hai, jise application mein daal sakte ho."],
+["6.1 aur 6.2 Integration aur Orchestration",
+"watsonx.ai ko doosri services se jodna: Watson Assistant se chatbot, Watson Discovery se document understanding, aur watsonx.governance se governance. Pehle pehchano kaun si services jud sakti hain, aur data kaise aur kahan jaata hai. Phir UI ya API se configure karo. Doosri applications ke liye API keys ya credentials lo, SDK se code likho, request bhejo aur response lo. Errors aur exceptions ko sambhalo: retry, timeouts aur saaf messages.\nOrchestration mein pehle bade kaam ko chhote steps mein todo. Phir ek workflow banao jo steps ko ek order mein chalaye. LangChain based chains isi ke liye hain. Tools se workflows ko schedule karo, dependencies sambhalo, aur errors par retry lagao. Conditional logic se data ya model ke nateeje ke hisab se alag raaste chalte hain. Monitor karne ke liye logs aur execution details dekho, bottleneck dhundo, aur parameters adjust karo ya tasks ko parallel chalao. Agentic RAG yahan bhi aata hai."],
+["6.3 aur 6.4 Real world scenarios, MCP aur LangChain",
+"Real world scenario mein ek business use case milta hai, aur tumhe poora solution banana hai: kaun se data sources, kaun si IBM Cloud services aur kaun se external systems chahiye. Phir ek architecture diagram jisme data flow aur interactions dikhein. Phir implement karo, code likho jo data sources se jude aur watsonx.ai APIs ko chalaye. Phir dev mein test karo, staging ya production mein deploy karo, end to end test karo, aur monitor karo. Model Context Protocol ek standard tareeka hai jisse model tools aur data sources se jud sake.\nLangChain ke core concepts: chain kai steps ko jodta hai. Agent decide karta hai ki kaun sa tool chalana hai. Tool ek kaam ka function ya API hai. Memory purani baatcheet yaad rakhti hai. Fayde: modularity, reusability aur extensibility. Simple chain mein LLM aur prompt template jodte hain. Ise customize karne ke liye external API ke liye tool jodte hain. Agent ko ek specific kaam par design karte hain, jaise Q&A ya summary."],
+["Samapti: poori kahani ek saath",
+"Ab poori kahani ek saath. Pehle intern chuna: sahi model, size, aur Granite jaise options. Phir bolna sikhaya: zero-shot, few-shot, templates aur parameters. Phir uska risk dekha: hallucination, PII, HAP aur bias. Phir use gehra sikhaya: soft prompts, LoRA, quantization aur InstructLab, yaani 31 percent ka sabse bada hissa. Phir kitabein di: embeddings, vector database, retriever aur RAG. Phir kaam par lagaya: deployment space, endpoint aur versioning. Aur aakhir mein baaki systems se joda: SDK, workflows, MCP aur LangChain. Exam mein har sawal par poochho: ye kahani ke kaun se kadam ki baat hai. Ab Syllabus tab mein ek ek topic tick karte jao."]
+]];;
+D.forEach((x,i)=>x.s.push(["★ Bhaiya ki Class",CL[i].map(c=>[c[0],"",c[1]])]));
+const _bd=build;build=function(){if(D[E].s[S][0][0]!="★")return _bd();const T=D[E].s[S][1],u=[];P.first=0;
+T.forEach((x,i)=>{u.push({f:0,i,t:x[0]+". "+x[2].replace(/\n/g," ")})});return u};
+const _sh2=show;show=function(){_sh2();if(!SY&&D[E].s[S][0][0]=="★"){document.body.classList.remove("bs");$("#h").textContent=D[E].n+" · Bhaiya ki Class";$("#ls").innerHTML=D[E].s[S][1].map((t,i)=>`<div class="cd" id="c${i}"><h3>${t[0]}</h3>${t[2].split("\n").map(p=>`<p class="a">${p}</p>`).join("")}</div>`).join("")}};
+const _ui2=ui;ui=function(){_ui2();if(!SY&&D[E].s[S][0][0]=="★"&&P.on)$("#nm").textContent="Bhaiya · "+D[E].n.split(" ")[0]};
+show();
 
 </script></body></html>
